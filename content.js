@@ -1,6 +1,5 @@
 // =====================================================================
-//  ALL SITE CONTENT LIVES HERE. Edit this file to make the site yours.
-//  Everything below is PLACEHOLDER text. Replace it with your own.
+//  ALL SITE CONTENT LIVES HERE. Edit this file to update the site.
 //
 //  The world is a grid of COLS x ROWS cells. Each tile sits at (x, y)
 //  (top-left cell, counted from 0) and covers w x h cells.
@@ -9,14 +8,13 @@
 
 const SITE = {
   name: "Pratik Singh",
-  role: "Product · Strategy · Design", // EDIT: your three disciplines
+  role: "Product · Research · AI",
   intro:
-    "A portfolio you can walk around in. Every coloured tile on the grid is a piece of my work. Step on one to open it.",
-  email: "hello@example.com", // EDIT: public contact email
+    "I turn user research and data into product decisions. Every coloured tile on this grid is a piece of that work. Step on one to open it.",
+  email: "pratiksingh00580@gmail.com",
   links: [
-    { label: "LinkedIn", url: "https://www.linkedin.com/" }, // EDIT
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/pratik-singh-559880253" },
     { label: "GitHub", url: "https://github.com/pratiksingh-dev" },
-    { label: "Résumé", url: "#" }, // EDIT: link to a PDF
   ],
 };
 
@@ -25,9 +23,9 @@ const WORLD = {
   rows: 18,
   start: { x: 12, y: 9 },
 
-  // Faint guide text painted on the grid
   signs: [
-    { x: 10, y: 7, text: "↑ About · Skills" },
+    { x: 10, y: 7, text: "↑ About · Toolkit" },
+    { x: 3, y: 8, text: "← Path" },
     { x: 14, y: 11, text: "Work ↓ ↘" },
     { x: 18, y: 4, text: "Contact →" },
   ],
@@ -36,93 +34,98 @@ const WORLD = {
     {
       id: "about", type: "about", x: 7, y: 3, w: 3, h: 3, color: "violet",
       label: "About",
-      title: "Curious by default.",
-      summary: "Who I am and how I got here.",
+      title: "Research first.",
+      summary: "Product & User Research at Olyv.",
       body: [
-        ["", "I started out fascinated by why people use some products every day and abandon others in a week. That question still drives my work."],
-        ["", "Today I take products end to end: talking to users, framing the problem, aligning teams and shipping in small, testable steps."],
-        ["Outside work", "Reading, sketching interfaces on paper, and trying every new app I can find."],
+        ["", "I work on lending and payments products at Olyv, where I turn interviews, funnel data and market signals into PRDs, roadmaps and launches."],
+        ["", "Before that I co-founded HelpStartup, a startup studio building AI tools for early-stage founders."],
+      ],
+    },
+    {
+      id: "path", type: "path", x: 1, y: 4, w: 3, h: 3, color: "peach",
+      label: "Path",
+      title: "Where I've been.",
+      summary: "The short version.",
+      body: [
+        ["2026 — Now", "Product & User Research, Olyv"],
+        ["2024 — 2025", "Co-Founder (Product), HelpStartup"],
+        ["2022 — 2026", "B.Tech Computer Science, Lovely Professional University"],
       ],
     },
     {
       id: "skills", type: "skills", x: 13, y: 2, w: 3, h: 3, color: "peach",
-      label: "Skills",
-      title: "My toolkit.",
-      summary: "What I bring to a team.",
-      stats: [
-        ["User research", 9],
-        ["Product strategy", 8],
-        ["Prototyping", 7],
-        ["Data & experiments", 8],
-        ["Storytelling", 9],
+      label: "Toolkit",
+      title: "How I work.",
+      summary: "The tools behind the decisions.",
+      body: [
+        ["Product", "Discovery, roadmapping, PRDs, go-to-market"],
+        ["Research", "User interviews, usability testing, competitive analysis"],
+        ["Data", "SQL, Python, product analytics, A/B testing"],
+        ["Build", "Generative AI, React, Figma"],
       ],
     },
     {
       id: "p1", type: "project", x: 3, y: 10, w: 3, h: 3, color: "orange",
       label: "Work 01",
-      title: "Onboarding, Rebuilt",
-      summary: "Redesigned a sign-up flow from research to rollout.",
-      metric: "+34% activation",
-      tags: ["Research", "UX", "A/B tests"],
+      title: "Lender Selection",
+      summary: "Helping borrowers pick lenders that actually approve them.",
+      metric: "Single-lender picks ~10% → ~7%",
+      tags: ["Lending", "Funnel analysis", "Shipped"],
       body: [
-        ["The problem", "Most new users dropped out before finishing sign-up, and nobody knew which step lost them."],
-        ["What I did", "Ran interviews and funnel analysis, cut the flow from seven steps to three, and tested each change."],
-        ["Result", "Activation rose 34% in six weeks, and the new flow became the template for other teams."],
+        ["The insight", "Borrowers who picked just one lender were rejected about 65% of the time, versus about 50% when they picked two."],
+        ["What shipped", "An approval-probability indicator and a “Select All” option."],
+        ["Result", "Single-lender selection dropped from ~10% to ~7%, across a funnel disbursing ₹57 Cr a month."],
       ],
     },
     {
       id: "p2", type: "project", x: 9, y: 13, w: 3, h: 3, color: "violet",
       label: "Work 02",
-      title: "Insights Dashboard",
-      summary: "A self-serve analytics layer for a B2B platform.",
-      metric: "−60% support tickets",
-      tags: ["Strategy", "Data"],
+      title: "EMI Reminders",
+      summary: "Repayment messages tuned by risk and language.",
+      metric: "+45% CTR",
+      tags: ["Experiment", "6 languages"],
       body: [
-        ["The problem", "Customers emailed support for numbers that already existed in the product but were hard to find."],
-        ["What I did", "Mapped the top questions, then designed a dashboard that answered them on the first screen."],
-        ["Result", "Data-related support tickets fell by 60% within a quarter."],
+        ["The test", "A 50/50 A/B experiment on EMI repayment messages, segmented by risk and localised into six languages."],
+        ["Result", "Average click-through rate rose 45%."],
       ],
     },
     {
       id: "p3", type: "project", x: 17, y: 12, w: 3, h: 3, color: "peach",
       label: "Work 03",
-      title: "AI Review Assistant",
-      summary: "Turned thousands of app reviews into a weekly signal.",
-      metric: "4 hours → 10 minutes",
-      tags: ["AI", "Discovery"],
+      title: "AI Research Hub",
+      summary: "One place to ask what users are telling us.",
+      metric: "Adopted by the CPO",
+      tags: ["Generative AI", "Internal tool"],
       body: [
-        ["The problem", "The team read app reviews by hand, so feedback reached the roadmap weeks late."],
-        ["What I did", "Built a pipeline that groups reviews by theme and posts a short weekly summary."],
-        ["Result", "Weekly review triage went from four hours to ten minutes."],
+        ["What it is", "A conversational AI hub over research, customer feedback and Confluence, plus a Jira-linked feed tying releases to business impact."],
+        ["Result", "Used by the CPO, the Director of Design and the PM team."],
       ],
     },
     {
       id: "p4", type: "project", x: 21, y: 8, w: 3, h: 3, color: "orange",
       label: "Work 04",
-      title: "Marketplace Launch",
-      summary: "A zero-to-one launch of a two-sided marketplace.",
-      metric: "10k users in 90 days",
-      tags: ["0 → 1", "Go-to-market"],
+      title: "Competitor Intel",
+      summary: "An AI read on what rivals are advertising.",
+      metric: "Led a team of 4",
+      tags: ["Co-founder", "0 → 1", "AI"],
       body: [
-        ["The problem", "A new marketplace had to attract buyers and sellers at the same time, on a small budget."],
-        ["What I did", "Launched in one city first, recruited sellers by hand, and shipped weekly from user feedback."],
-        ["Result", "10,000 users in the first 90 days, with growth that came mostly from referrals."],
+        ["The idea", "Founders can't watch every competitor's ads. This tool used Meta Ad Library data to turn them into marketing insights."],
+        ["My role", "Led discovery, validation and scoping, and took a four-person team from idea to prototype."],
       ],
     },
     {
       id: "contact", type: "contact", x: 21, y: 2, w: 3, h: 3, color: "ink",
       label: "Exit",
       title: "Let's talk.",
-      summary: "Have a problem worth solving?",
+      summary: "Open to product roles and good problems.",
     },
     {
-      // Appears once every project has been visited
-      id: "bonus", type: "bonus", x: 1, y: 1, w: 2, h: 2, color: "violet",
+      id: "bonus", type: "bonus", x: 1, y: 14, w: 2, h: 2, color: "violet",
       label: "Secret",
       title: "You found everything.",
       summary: "Thanks for exploring.",
       body: [
-        ["", "You visited every project, so you clearly like to dig. That's a good sign we'd work well together."],
+        ["", "You opened every project. That kind of curiosity is exactly what I look for in a team."],
         ["", "Say hi and mention the secret tile."],
       ],
       hidden: true,

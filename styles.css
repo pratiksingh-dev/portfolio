@@ -241,7 +241,7 @@ kbd {
 .plain-body { padding: 56px clamp(20px, 6vw, 96px) 96px; max-width: 1100px; }
 .plain h1 { font-family: var(--serif); font-weight: 800; font-size: clamp(44px, 7vw, 96px); line-height: 1; letter-spacing: -.02em; margin: 18px 0 20px; }
 .plain h2 { font-family: var(--serif); font-weight: 800; font-size: clamp(30px, 4vw, 48px); margin: 72px 0 20px; }
-.plain .row { display: grid; grid-template-columns: 90px 1fr 220px; gap: 20px; padding: 24px 0; border-top: 1px solid var(--line); align-items: start; }
+.plain .row { display: grid; grid-template-columns: 130px 1fr 220px; gap: 20px; padding: 24px 0; border-top: 1px solid var(--line); align-items: start; }
 .plain .row:last-child { border-bottom: 1px solid var(--line); }
 .plain .row h3 { font-family: var(--serif); font-size: 26px; line-height: 1.15; }
 .plain .row p { color: #444; margin-top: 6px; }

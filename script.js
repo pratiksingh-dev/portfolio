@@ -335,7 +335,7 @@
     bonus.el.classList.remove("hidden");
     bonus.el.classList.add("appear");
     bonus.mini.classList.remove("hidden");
-    if (!silent) toast("All work found · a secret tile appeared ↖");
+    if (!silent) toast("All work found · a secret tile appeared on the map");
   }
 
   // ---------- toast ----------
@@ -376,8 +376,9 @@
         <span class="num">${String(i + 1).padStart(2, "0")}</span>
         <div><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p>${(p.body || []).map(([hh, pp]) => `<p><b>${esc(hh)}.</b> ${esc(pp)}</p>`).join("")}</div>
         <span class="metric">${esc(p.metric || "")}</span></div>`).join("");
-    if (skills) h += `<h2>Skills</h2>` + skills.stats.map(([n, v]) =>
-      `<div class="statbar"><span>${esc(n)}</span><span class="bar">${Array.from({ length: 10 }, (_, i) => `<i class="${i < v ? "on" : ""}"></i>`).join("")}</span><b>${v}</b></div>`).join("");
+    const listSection = (t) => t && t.body ? `<h2>${esc(t.title)}</h2>` + t.body.map(([k, v]) =>
+      `<div class="row"><span class="num">${esc(k)}</span><div><p style="margin:0;font-size:18px">${esc(v)}</p></div><span></span></div>`).join("") : "";
+    h += listSection(get("path")[0]) + listSection(skills);
     h += `<h2>Contact</h2><a class="contact-mail" href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>
       <div class="link-row">${SITE.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}</div>`;
     $("[data-plain-body]").innerHTML = h;
