@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Pratik Singh — Grid World</title>
-  <meta name="description" content="A portfolio you can walk around in. Explore the grid to find each project." />
+  <title>Pratik Singh — Product · Research · AI</title>
+  <meta name="description" content="Pratik Singh: product and user research. A portfolio you can walk around in." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Playfair+Display:ital,wght@0,600;0,800;1,600;1,800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -19,7 +19,9 @@
       <span class="found-label">Found</span>
       <span class="found-count"><b data-found>0</b>/<span data-total>0</span></span>
       <span class="found-bar"><i data-bar></i></span>
+      <span class="sparks" title="Sparks collected">✦ <b data-sparks>0</b>/<span data-sparks-total>0</span></span>
     </div>
+    <button class="btn btn-solid btn-tour" data-tour>▶ Take the tour</button>
     <button class="btn btn-outline" data-plain>Plain view</button>
   </header>
 
@@ -27,6 +29,7 @@
     <div class="world" data-world>
       <div class="trail" data-trail></div>
       <div class="player" data-player aria-hidden="true"><i></i></div>
+      <div class="peek" data-peek aria-hidden="true"></div>
     </div>
   </main>
 
@@ -48,14 +51,15 @@
   <!-- Intro -->
   <section class="intro" data-intro>
     <div class="intro-inner">
-      <p class="eyebrow" data-role></p>
-      <h1 class="display"><span data-name></span><br /><em>Grid World.</em></h1>
+      <p class="eyebrow"><span data-name></span> · <span data-role></span></p>
+      <h1 class="display" data-headline></h1>
       <p class="lede" data-intro-text></p>
+      <div class="proof" data-proof></div>
       <div class="intro-actions">
-        <button class="btn btn-solid" data-start>Start Exploring</button>
-        <button class="btn btn-outline" data-plain>Plain View</button>
+        <button class="btn btn-solid" data-tour>▶ Take the 60-second tour</button>
+        <button class="btn btn-outline" data-start>Explore freely</button>
+        <button class="btn btn-link" data-plain>Plain view</button>
       </div>
-      <p class="intro-hint mono">Press any key to begin</p>
     </div>
     <div class="intro-shapes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   </section>
@@ -63,8 +67,12 @@
   <!-- Detail panel -->
   <div class="scrim" data-scrim></div>
   <article class="panel" data-panel role="dialog" aria-modal="true" aria-labelledby="panel-title" tabindex="-1">
-    <button class="panel-close" data-close aria-label="Close">Esc ✕</button>
+    <div class="panel-bar">
+      <span class="panel-step mono" data-step></span>
+      <button class="panel-close" data-close aria-label="Close">Esc ✕</button>
+    </div>
     <div class="panel-body" data-panel-body></div>
+    <nav class="panel-foot" data-panel-foot></nav>
   </article>
 
   <!-- Plain view -->
