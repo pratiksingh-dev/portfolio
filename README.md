@@ -9,10 +9,10 @@ A **Plain view** button (also at `/#plain`) shows everything as a normal page.
 All text lives in **`content.js`**: name, role, intro, email, links and every tile.
 Each tile has a grid position (`x`, `y`) and size (`w`, `h`). Add or remove tiles freely.
 
-## Publish on GitHub Pages
-1. Merge this work into `main`.
-2. In the repo: **Settings → Pages → Source: GitHub Actions** (one-time).
-3. Every push to `main` deploys to `https://pratiksingh-dev.github.io/portfolio/`.
+## Deploy on Vercel
+1. On vercel.com: **Add New → Project**, import `pratiksingh-dev/portfolio`.
+2. Framework preset: **Other**. Leave the build command and output directory empty.
+3. Deploy. Every push to `main` then redeploys automatically, and every pull request gets a preview link.
 
 ## Run locally
 Open `index.html` in a browser. No build step.
