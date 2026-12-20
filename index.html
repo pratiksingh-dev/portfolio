@@ -2,196 +2,83 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pratik Singh — Portfolio</title>
-  <meta name="description" content="Portfolio of Pratik Singh: selected work, process and contact." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Pratik Singh — Grid World</title>
+  <meta name="description" content="A portfolio you can walk around in. Explore the grid to find each project." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="grid-bg" aria-hidden="true"></div>
+  <a class="skip" href="#plain" data-plain>Skip to plain view</a>
 
-  <header class="nav">
-    <a class="logo" href="#top">Pratik&nbsp;Singh<span class="dot">.</span></a>
-    <nav class="nav-links" aria-label="Main">
-      <a href="#work">Work</a>
-      <a href="#about">About</a>
-      <a href="#process">Process</a>
-      <a href="#experience">Experience</a>
-    </nav>
-    <a class="btn btn-solid nav-cta" href="#contact">Let's Talk</a>
-    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">
-      <span></span><span></span>
-    </button>
+  <header class="hud-top">
+    <a class="logo" href="#" data-home><span data-name></span><span class="dot">.</span></a>
+    <div class="found" aria-live="polite">
+      <span class="found-label">Found</span>
+      <span class="found-count"><b data-found>0</b>/<span data-total>0</span></span>
+      <span class="found-bar"><i data-bar></i></span>
+    </div>
+    <button class="btn btn-outline" data-plain>Plain view</button>
   </header>
 
-  <main id="top">
-    <!-- HERO -->
-    <section class="hero">
-      <!-- EDIT: your three disciplines -->
-      <p class="eyebrow">Product · Strategy · Design</p>
-      <h1 class="display">
-        <span class="line">Ideas,</span>
-        <span class="line">Shipped</span>
-        <span class="line">With <em>Intent.</em></span>
-      </h1>
-      <!-- EDIT: one or two sentences about what you do and for whom -->
-      <p class="lede">
-        I'm Pratik, a product builder who turns messy problems into clear,
-        measurable products. I work where research, strategy and craft meet,
-        and I care about the outcome as much as the output.
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-solid" href="#work">See Selected Work</a>
-        <a class="btn btn-outline" href="#contact">Get In Touch</a>
-      </div>
-
-      <div class="shapes" aria-hidden="true">
-        <div class="shape s1" data-depth="18"></div>
-        <div class="shape s2" data-depth="10"></div>
-        <div class="shape s3" data-depth="26"></div>
-        <div class="shape s4" data-depth="14"></div>
-        <div class="shape s5" data-depth="6"></div>
-      </div>
-    </section>
-
-    <!-- STATS -->
-    <section class="stats reveal">
-      <!-- EDIT: replace with your real numbers -->
-      <div class="stat"><span class="num" data-count="5">0</span><span class="plus">+</span><p>Years building products</p></div>
-      <div class="stat"><span class="num" data-count="20">0</span><span class="plus">+</span><p>Projects shipped</p></div>
-      <div class="stat"><span class="num" data-count="1">0</span><span class="plus">M+</span><p>Users reached</p></div>
-      <div class="stat"><span class="num" data-count="8">0</span><p>Teams partnered with</p></div>
-    </section>
-
-    <!-- WORK -->
-    <section id="work" class="section">
-      <div class="section-head reveal">
-        <p class="eyebrow">01 · Selected Work</p>
-        <h2 class="h2">Work that <em>moved</em> the numbers.</h2>
-      </div>
-
-      <!-- EDIT: one <a class="case"> per project -->
-      <div class="cases">
-        <a class="case reveal" href="#" data-accent="orange">
-          <span class="case-no">01</span>
-          <div class="case-main">
-            <h3>Onboarding, Rebuilt</h3>
-            <p>Redesigned a fintech sign-up flow from research to rollout.</p>
-          </div>
-          <div class="case-tags"><span>Research</span><span>UX</span><span>A/B</span></div>
-          <span class="case-metric">+34% activation</span>
-          <span class="case-arrow" aria-hidden="true">→</span>
-        </a>
-        <a class="case reveal" href="#" data-accent="violet">
-          <span class="case-no">02</span>
-          <div class="case-main">
-            <h3>Insights Dashboard</h3>
-            <p>A self-serve analytics layer for a B2B SaaS platform.</p>
-          </div>
-          <div class="case-tags"><span>Strategy</span><span>Data</span></div>
-          <span class="case-metric">−60% support tickets</span>
-          <span class="case-arrow" aria-hidden="true">→</span>
-        </a>
-        <a class="case reveal" href="#" data-accent="peach">
-          <span class="case-no">03</span>
-          <div class="case-main">
-            <h3>AI Review Assistant</h3>
-            <p>Turned thousands of app reviews into a weekly roadmap signal.</p>
-          </div>
-          <div class="case-tags"><span>AI</span><span>Discovery</span></div>
-          <span class="case-metric">4h → 10min</span>
-          <span class="case-arrow" aria-hidden="true">→</span>
-        </a>
-        <a class="case reveal" href="#" data-accent="orange">
-          <span class="case-no">04</span>
-          <div class="case-main">
-            <h3>Marketplace Launch</h3>
-            <p>Zero-to-one launch of a two-sided marketplace in 12 weeks.</p>
-          </div>
-          <div class="case-tags"><span>0→1</span><span>GTM</span></div>
-          <span class="case-metric">10k users / 90 days</span>
-          <span class="case-arrow" aria-hidden="true">→</span>
-        </a>
-      </div>
-      <div class="case-preview" aria-hidden="true"><span></span></div>
-    </section>
-
-    <!-- ABOUT -->
-    <section id="about" class="section about">
-      <div class="section-head reveal">
-        <p class="eyebrow">02 · About</p>
-        <h2 class="h2">Curious by default,<br />rigorous by habit.</h2>
-      </div>
-      <div class="about-body reveal">
-        <!-- EDIT: your story -->
-        <p class="big">
-          I started out fascinated by why people use some products every day
-          and abandon others in a week. That question still drives my work.
-        </p>
-        <p>
-          Today I lead products end to end: talking to users, framing the
-          problem, aligning teams and shipping in small, testable steps. I'm
-          happiest in the space between a fuzzy idea and a launched feature.
-        </p>
-        <p>
-          Outside work you'll find me reading, sketching interfaces on paper,
-          and testing every new app I can get my hands on.
-        </p>
-      </div>
-    </section>
-
-    <!-- PROCESS -->
-    <section id="process" class="section">
-      <div class="section-head reveal">
-        <p class="eyebrow">03 · Process</p>
-        <h2 class="h2">How I <em>work.</em></h2>
-      </div>
-      <div class="process">
-        <div class="step reveal"><span class="step-no">A</span><h3>Listen</h3><p>Interviews, reviews and data until the real problem is obvious.</p></div>
-        <div class="step reveal"><span class="step-no">B</span><h3>Frame</h3><p>A sharp problem statement, success metrics and clear non-goals.</p></div>
-        <div class="step reveal"><span class="step-no">C</span><h3>Build</h3><p>Prototype fast, test with users, ship in small slices.</p></div>
-        <div class="step reveal"><span class="step-no">D</span><h3>Measure</h3><p>Read the numbers honestly, then decide what's next.</p></div>
-      </div>
-    </section>
-
-    <!-- EXPERIENCE -->
-    <section id="experience" class="section">
-      <div class="section-head reveal">
-        <p class="eyebrow">04 · Experience</p>
-        <h2 class="h2">Where I've been.</h2>
-      </div>
-      <!-- EDIT: your roles -->
-      <ol class="timeline">
-        <li class="reveal"><span class="when">2024 — Now</span><span class="role">Product Manager</span><span class="org">Company Name</span></li>
-        <li class="reveal"><span class="when">2022 — 2024</span><span class="role">Associate Product Manager</span><span class="org">Company Name</span></li>
-        <li class="reveal"><span class="when">2020 — 2022</span><span class="role">Product Analyst</span><span class="org">Company Name</span></li>
-        <li class="reveal"><span class="when">2016 — 2020</span><span class="role">B.Tech</span><span class="org">University Name</span></li>
-      </ol>
-    </section>
-
-    <!-- CONTACT -->
-    <section id="contact" class="contact">
-      <p class="eyebrow light">05 · Contact</p>
-      <h2 class="display contact-title">Have a problem<br />worth <em>solving?</em></h2>
-      <!-- EDIT: your public contact email and links -->
-      <a class="contact-mail" href="mailto:hello@example.com">hello@example.com</a>
-      <div class="socials">
-        <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a href="https://github.com/pratiksingh-dev" target="_blank" rel="noopener">GitHub ↗</a>
-        <a href="#" target="_blank" rel="noopener">Résumé ↗</a>
-      </div>
-    </section>
+  <main class="viewport" aria-label="Grid world. Use arrow keys to move.">
+    <div class="world" data-world>
+      <div class="trail" data-trail></div>
+      <div class="player" data-player aria-hidden="true"><i></i></div>
+    </div>
   </main>
 
-  <footer class="footer">
-    <span>© <span id="year"></span> Pratik Singh</span>
-    <span class="mono">Built on a grid · Hosted on GitHub Pages</span>
-    <a href="#top">Back to top ↑</a>
-  </footer>
+  <aside class="minimap" aria-label="Map. Click to travel." data-minimap></aside>
 
+  <div class="controls-hint">
+    <span><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> or <kbd>WASD</kbd> move</span>
+    <span>Click a cell to walk there</span>
+    <span><kbd>Enter</kbd> open</span>
+  </div>
+
+  <div class="dpad" aria-label="Movement buttons">
+    <button data-dir="up" aria-label="Up">↑</button>
+    <button data-dir="left" aria-label="Left">←</button>
+    <button data-dir="down" aria-label="Down">↓</button>
+    <button data-dir="right" aria-label="Right">→</button>
+  </div>
+
+  <!-- Intro -->
+  <section class="intro" data-intro>
+    <div class="intro-inner">
+      <p class="eyebrow" data-role></p>
+      <h1 class="display"><span data-name></span><br /><em>Grid World.</em></h1>
+      <p class="lede" data-intro-text></p>
+      <div class="intro-actions">
+        <button class="btn btn-solid" data-start>Start Exploring</button>
+        <button class="btn btn-outline" data-plain>Plain View</button>
+      </div>
+      <p class="intro-hint mono">Press any key to begin</p>
+    </div>
+    <div class="intro-shapes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  </section>
+
+  <!-- Detail panel -->
+  <div class="scrim" data-scrim></div>
+  <article class="panel" data-panel role="dialog" aria-modal="true" aria-labelledby="panel-title" tabindex="-1">
+    <button class="panel-close" data-close aria-label="Close">Esc ✕</button>
+    <div class="panel-body" data-panel-body></div>
+  </article>
+
+  <!-- Plain view -->
+  <section class="plain" id="plain" data-plain-view aria-label="Plain view" tabindex="-1">
+    <div class="plain-top">
+      <span class="logo"><span data-name></span><span class="dot">.</span></span>
+      <button class="btn btn-solid" data-back>Back to the grid</button>
+    </div>
+    <div class="plain-body" data-plain-body></div>
+  </section>
+
+  <div class="toast" data-toast role="status"></div>
+
+  <script src="content.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
