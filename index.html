@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Pratik Singh — Grid World</title>
+  <meta name="description" content="A portfolio you can walk around in. Explore the grid to find each project." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip" href="#plain" data-plain>Skip to plain view</a>
+
+  <header class="hud-top">
+    <a class="logo" href="#" data-home><span data-name></span><span class="dot">.</span></a>
+    <div class="found" aria-live="polite">
+      <span class="found-label">Found</span>
+      <span class="found-count"><b data-found>0</b>/<span data-total>0</span></span>
+      <span class="found-bar"><i data-bar></i></span>
+    </div>
+    <button class="btn btn-outline" data-plain>Plain view</button>
+  </header>
+
+  <main class="viewport" aria-label="Grid world. Use arrow keys to move.">
+    <div class="world" data-world>
+      <div class="trail" data-trail></div>
+      <div class="player" data-player aria-hidden="true"><i></i></div>
+    </div>
+  </main>
+
+  <aside class="minimap" aria-label="Map. Click to travel." data-minimap></aside>
+
+  <div class="controls-hint">
+    <span><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> or <kbd>WASD</kbd> move</span>
+    <span>Click a cell to walk there</span>
+    <span><kbd>Enter</kbd> open</span>
+  </div>
+
+  <div class="dpad" aria-label="Movement buttons">
+    <button data-dir="up" aria-label="Up">↑</button>
+    <button data-dir="left" aria-label="Left">←</button>
+    <button data-dir="down" aria-label="Down">↓</button>
+    <button data-dir="right" aria-label="Right">→</button>
+  </div>
+
+  <!-- Intro -->
+  <section class="intro" data-intro>
+    <div class="intro-inner">
+      <p class="eyebrow" data-role></p>
+      <h1 class="display"><span data-name></span><br /><em>Grid World.</em></h1>
+      <p class="lede" data-intro-text></p>
+      <div class="intro-actions">
+        <button class="btn btn-solid" data-start>Start Exploring</button>
+        <button class="btn btn-outline" data-plain>Plain View</button>
+      </div>
+      <p class="intro-hint mono">Press any key to begin</p>
+    </div>
+    <div class="intro-shapes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  </section>
+
+  <!-- Detail panel -->
+  <div class="scrim" data-scrim></div>
+  <article class="panel" data-panel role="dialog" aria-modal="true" aria-labelledby="panel-title" tabindex="-1">
+    <button class="panel-close" data-close aria-label="Close">Esc ✕</button>
+    <div class="panel-body" data-panel-body></div>
+  </article>
+
+  <!-- Plain view -->
+  <section class="plain" id="plain" data-plain-view aria-label="Plain view" tabindex="-1">
+    <div class="plain-top">
+      <span class="logo"><span data-name></span><span class="dot">.</span></span>
+      <button class="btn btn-solid" data-back>Back to the grid</button>
+    </div>
+    <div class="plain-body" data-plain-body></div>
+  </section>
+
+  <div class="toast" data-toast role="status"></div>
+
+  <script src="content.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
