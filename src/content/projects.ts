@@ -28,6 +28,12 @@ export const projects: Project[] = [
     contribution: "Collaborative — with PMs and SPMs at Olyv",
     summary:
       "Found that borrowers who chose a single lender were rejected far more often, and shipped changes that made the better choice the easier one.",
+    snapshot: [
+      { label: "Problem", value: "Single-lender applications were rejected more often" },
+      { label: "Insight", value: "~65% rejection with 1 lender vs ~50% with 2" },
+      { label: "Shipped", value: "Approval-probability indicator and “Select All”" },
+      { label: "Result", value: "Single-lender selections ~10% → ~7%" },
+    ],
     metric: { value: "10% → 7%", label: "single-lender selections" },
     preview: { kind: "concept", id: "lender" },
     intro:
@@ -138,6 +144,11 @@ export const projects: Project[] = [
     contribution: "Ran the experiment · details to confirm",
     summary:
       "A 50/50 A/B test of EMI repayment messages tailored by borrower risk and localised into six languages.",
+    snapshot: [
+      { label: "Method", value: "50/50 A/B test on repayment reminders" },
+      { label: "Variant", value: "Segmented by borrower risk, in 6 languages" },
+      { label: "Result", value: "+45% average click-through rate" },
+    ],
     metric: { value: "+45%", label: "average click-through" },
     preview: { kind: "concept", id: "emi" },
     intro:
@@ -221,6 +232,11 @@ export const projects: Project[] = [
     contribution: "Built it · adopted by product leadership",
     summary:
       "An AI research hub over research, feedback and Confluence, plus an automated feed linking each release to business impact.",
+    snapshot: [
+      { label: "Built", value: "Conversational AI hub over research and feedback" },
+      { label: "Connects", value: "Confluence, user research, customer feedback, Jira" },
+      { label: "Adopted by", value: "CPO, Director of Design and PMs" },
+    ],
     metric: { value: "CPO", label: "Director of Design and PMs use it" },
     preview: { kind: "concept", id: "ai-hub" },
     intro:
@@ -297,6 +313,11 @@ export const projects: Project[] = [
     contribution: "Co-founder · led a cross-functional team of 4",
     summary:
       "Co-founded a startup studio for early-stage founders, and led an AI competitor-intelligence product from idea to prototype.",
+    snapshot: [
+      { label: "Role", value: "Co-founder, product: discovery, validation, scoping" },
+      { label: "Built", value: "AI competitor intelligence on Meta Ad Library data" },
+      { label: "Stage", value: "Prototype, partially developed, not launched" },
+    ],
     metric: { value: "Team of 4", label: "product, design and development" },
     preview: { kind: "concept", id: "competitor" },
     intro:

@@ -26,7 +26,7 @@ export default function HomePage() {
         <SectionHeading
           label="Featured work"
           title={<span id="featured-title">Research that changed what got built</span>}
-          description="Three projects to start with. The phone screens are illustrations I drew to explain each idea, not screenshots of Olyv's app."
+          description="Three projects to start with. Phone screens are simplified illustrations of each idea, not screenshots of Olyv's app."
         />
         <ProjectCards projects={projects.slice(0, 3)} />
         <Reveal className="mt-10 flex justify-center">

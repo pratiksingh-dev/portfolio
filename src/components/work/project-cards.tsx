@@ -42,10 +42,10 @@ function ProjectCard({ project: p, index, wide }: { project: Project; index: num
       className={cn(
         "group relative flex h-full flex-col overflow-hidden rounded-2xl text-on-pastel transition-[transform,box-shadow] duration-300 ease-out hover:shadow-lift",
         toneBg[p.tone],
-        wide ? "lg:min-h-[38rem] lg:flex-row" : "lg:min-h-[44rem]",
+        wide ? "lg:min-h-[36rem] lg:flex-row" : "lg:min-h-[46rem]",
       )}
     >
-      <div className={cn("relative z-10 flex flex-col p-7 md:p-12", wide ? "lg:w-[46%] lg:py-14" : "")}>
+      <div className={cn("relative z-10 flex flex-col p-7 md:p-10", wide ? "lg:w-[52%] lg:py-12" : "")}>
         <div className="flex items-center justify-between gap-4">
           <p className="text-[0.9375rem] font-medium">
             <span className="mr-3 font-mono text-[0.8125rem] text-on-pastel-muted">{String(index + 1).padStart(2, "0")}</span>
@@ -58,7 +58,7 @@ function ProjectCard({ project: p, index, wide }: { project: Project; index: num
           <h3
             className={cn(
               "display mt-5 text-balance",
-              wide ? "text-[2.75rem] md:text-6xl lg:text-[4.5rem]" : "text-[2.25rem] md:text-5xl",
+              wide ? "text-[2.5rem] md:text-5xl lg:text-[3.75rem]" : "text-[2.1rem] md:text-[2.75rem]",
             )}
           >
             {p.title}
@@ -69,8 +69,19 @@ function ProjectCard({ project: p, index, wide }: { project: Project; index: num
           {p.summary}
         </p>
 
-        <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
-          {p.metric && (
+        {p.snapshot && (
+          <dl className="mt-6 max-w-lg divide-y divide-on-pastel/10 rounded-xl bg-surface/60 px-4 dark:bg-black/15">
+            {p.snapshot.map((row) => (
+              <div key={row.label} className="grid grid-cols-[5.5rem_1fr] gap-3 py-2.5 text-[0.9375rem]">
+                <dt className="font-mono text-[0.75rem] leading-6 tracking-[0.04em] text-on-pastel-muted uppercase">{row.label}</dt>
+                <dd className={row.label === "Result" ? "font-semibold" : ""}>{row.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+
+        <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
+          {p.metric && !p.snapshot && (
             <p className="inline-flex items-baseline gap-2 rounded-md bg-surface/70 px-3 py-1.5 dark:bg-black/20">
               <span className="text-lg font-bold tracking-[-0.01em]">{p.metric.value}</span>
               <span className="text-sm text-on-pastel-muted">{p.metric.label}</span>

@@ -15,7 +15,7 @@ export default function WorkPage() {
       <PageIntro
         eyebrow="Selected work"
         title="Problems I've worked on"
-        description="Research that turned into shipped changes, experiments, and products I've built. Each card opens a full case study. The phone screens are illustrations I drew, not screenshots of Olyv's app."
+        description="Research that turned into shipped changes, experiments, and products I've built. Each card opens a full case study. Phone screens are simplified illustrations, not screenshots of Olyv's app."
       />
       <section aria-label="Projects" className="container-page pb-16 md:pb-24">
         <ProjectCards projects={projects} />

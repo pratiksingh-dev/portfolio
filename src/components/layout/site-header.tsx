@@ -61,7 +61,7 @@ export function SiteHeader() {
       <div
         className={cn(
           "container-page flex items-center justify-between transition-[height] duration-300 ease-out",
-          compact ? "h-16" : "h-[5.5rem]",
+          compact ? "h-16" : "h-[4.5rem]",
         )}
       >
         <Link

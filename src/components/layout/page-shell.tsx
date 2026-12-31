@@ -29,13 +29,13 @@ export function PageIntro({
   description?: React.ReactNode;
 }) {
   return (
-    <header className="container-page grid gap-6 pt-14 pb-12 md:pt-20 md:pb-16 lg:grid-cols-12 lg:items-end">
+    <header className="container-page grid gap-5 pt-8 pb-8 md:pt-10 md:pb-10 lg:grid-cols-12 lg:items-end">
       <div className="lg:col-span-7">
-        <p className="mb-5 font-mono text-[0.8125rem] tracking-[0.04em] text-accent uppercase">{eyebrow}</p>
-        <h1 className="display text-[3rem] text-balance md:text-7xl lg:text-[5rem]">{title}</h1>
+        <p className="mb-4 font-mono text-[0.8125rem] tracking-[0.04em] text-accent uppercase">{eyebrow}</p>
+        <h1 className="display text-[2.6rem] text-balance md:text-6xl lg:text-[4rem]">{title}</h1>
       </div>
       {description && (
-        <p className="max-w-xl text-lg leading-relaxed text-muted lg:col-span-5 lg:pb-3 lg:text-xl lg:leading-relaxed">
+        <p className="max-w-xl text-lg leading-relaxed text-muted lg:col-span-5 lg:pb-2">
           {description}
         </p>
       )}

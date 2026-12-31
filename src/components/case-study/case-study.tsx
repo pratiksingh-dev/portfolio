@@ -29,7 +29,7 @@ export function CaseStudy({ project: p, prev, next }: { project: Project; prev?:
   return (
     <article data-article={p.slug} className="pb-10">
       {/* Header */}
-      <header className="container-page pt-8 md:pt-10">
+      <header className="container-page pt-6 md:pt-8">
         <Link
           href="/work"
           transitionTypes={back}
@@ -39,8 +39,8 @@ export function CaseStudy({ project: p, prev, next }: { project: Project; prev?:
           All work
         </Link>
 
-        <div className={cn("mt-6 grid overflow-hidden rounded-2xl text-on-pastel lg:grid-cols-12", toneBg[p.tone])}>
-          <div className="p-7 md:p-12 lg:col-span-7 lg:py-16">
+        <div className={cn("mt-5 grid overflow-hidden rounded-2xl text-on-pastel lg:grid-cols-12", toneBg[p.tone])}>
+          <div className="p-7 md:p-10 lg:col-span-7 lg:py-12">
             <div className="flex flex-wrap items-center gap-3">
               <p className="text-[0.9375rem] font-medium">
                 {p.organisation} · {p.category} · {p.period}
@@ -48,9 +48,19 @@ export function CaseStudy({ project: p, prev, next }: { project: Project; prev?:
               <StatusBadge status={p.status} className="bg-surface/70 text-on-pastel dark:bg-black/20" />
             </div>
             <ViewTransition name={`title-${p.slug}`} share="morph" default="none">
-              <h1 className="display mt-6 text-[2.75rem] text-balance md:text-6xl lg:text-[4.5rem]">{p.title}</h1>
+              <h1 className="display mt-5 text-[2.5rem] text-balance md:text-5xl lg:text-[3.5rem]">{p.title}</h1>
             </ViewTransition>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-on-pastel-muted md:text-xl">{p.summary}</p>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-on-pastel-muted">{p.summary}</p>
+            {p.snapshot && (
+              <dl className="mt-6 max-w-xl divide-y divide-on-pastel/10 rounded-xl bg-surface/60 px-4 dark:bg-black/15">
+                {p.snapshot.map((row) => (
+                  <div key={row.label} className="grid grid-cols-[5.5rem_1fr] gap-3 py-2.5 text-[0.9375rem]">
+                    <dt className="font-mono text-[0.75rem] leading-6 tracking-[0.04em] text-on-pastel-muted uppercase">{row.label}</dt>
+                    <dd className={row.label === "Result" ? "font-semibold" : ""}>{row.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
           </div>
           <div className="flex min-w-0 items-end justify-center px-5 md:px-6 lg:col-span-5">
             {p.preview.kind === "concept" ? (
@@ -65,11 +75,11 @@ export function CaseStudy({ project: p, prev, next }: { project: Project; prev?:
           </div>
         </div>
         {p.preview.kind === "concept" && p.preview.id !== "fypi" && (
-          <p className="mt-3 text-sm text-muted">Illustrative concept drawn for this site, not a screenshot of the real product.</p>
+          <p className="mt-3 text-sm text-muted">Simplified illustration of the idea, not a screenshot of the real product.</p>
         )}
       </header>
 
-      <div className="container-page mt-14 grid gap-12 md:mt-20 lg:grid-cols-12">
+      <div className="container-page mt-10 grid gap-12 md:mt-14 lg:grid-cols-12">
         <aside className="hidden lg:col-span-3 lg:block">
           <CaseToc items={toc} articleId={p.slug} />
         </aside>

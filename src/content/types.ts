@@ -112,6 +112,11 @@ export type Project = {
   contribution: string;
   /** One or two sentences for the homepage row. */
   summary: string;
+  /**
+   * Case-file readout on the project card (e.g. Problem / Insight / Shipped /
+   * Result). Verified facts only; leave out rows you can't back up.
+   */
+  snapshot?: { label: string; value: string }[];
   /** Only verified numbers. Leave undefined when there is none. */
   metric?: { value: string; label: string };
   preview: Preview;
