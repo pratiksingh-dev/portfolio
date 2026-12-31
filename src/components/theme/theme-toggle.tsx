@@ -27,7 +27,7 @@ export function ThemeToggle({ className }: { className?: string }) {
       role="radiogroup"
       aria-label="Colour theme"
       className={cn(
-        "relative inline-flex items-center gap-0.5 rounded-full border border-border bg-surface p-0.5",
+        "relative inline-flex items-center gap-0.5 rounded-md border-2 border-border-strong bg-surface p-0.5",
         className,
       )}
     >
@@ -43,18 +43,18 @@ export function ThemeToggle({ className }: { className?: string }) {
             title={label}
             onClick={() => setTheme(value)}
             className={cn(
-              "relative grid size-7 place-items-center rounded-full transition-colors duration-200",
-              active ? "text-fg" : "text-muted hover:text-fg",
+              "relative grid size-8 place-items-center rounded-[4px] transition-colors duration-200",
+              active ? "text-bg" : "text-muted hover:text-fg",
             )}
           >
             {active && (
               <motion.span
                 layoutId={`theme-pill-${layoutId}`}
-                className="absolute inset-0 rounded-full bg-surface-2 ring-1 ring-border"
+                className="absolute inset-0 rounded-[4px] bg-fg"
                 transition={{ type: "spring", stiffness: 500, damping: 38 }}
               />
             )}
-            <Icon className="relative size-3.5" strokeWidth={2} aria-hidden />
+            <Icon className="relative size-4" strokeWidth={2} aria-hidden />
           </button>
         );
       })}

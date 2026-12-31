@@ -2,25 +2,25 @@ import type { Status } from "@/content/types";
 import { cn } from "@/lib/utils";
 
 const tone: Record<Status, string> = {
-  Shipped: "bg-accent",
-  Live: "bg-accent",
-  Experiment: "bg-fg",
-  "Internal tool": "bg-fg",
-  Prototype: "bg-muted",
-  "In progress": "bg-muted",
-  "To confirm": "border border-dashed border-muted bg-transparent",
+  Shipped: "bg-ok-bg text-ok-fg",
+  Live: "bg-ok-bg text-ok-fg",
+  Experiment: "bg-accent-soft text-accent",
+  "Internal tool": "bg-surface-2 text-fg",
+  Prototype: "bg-warn-bg text-warn-fg",
+  "In progress": "bg-warn-bg text-warn-fg",
+  "To confirm": "border border-dashed border-muted text-muted",
 };
 
-/** Ownership/maturity label. Uses a dot + text so it never relies on colour alone. */
+/** Ownership/maturity label. Always text, never colour alone. */
 export function StatusBadge({ status, className }: { status: Status; className?: string }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-2.5 py-0.5 font-mono text-[0.6875rem] tracking-wide text-muted uppercase",
+        "inline-flex items-center rounded-md px-2.5 py-1 text-[0.8125rem] leading-none font-semibold",
+        tone[status],
         className,
       )}
     >
-      <span className={cn("size-1.5 rounded-full", tone[status])} aria-hidden />
       {status}
     </span>
   );

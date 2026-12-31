@@ -46,7 +46,7 @@ export function Placeholder({
   return (
     <div
       className={cn(
-        "relative flex gap-3 rounded-lg border border-dashed border-border-strong bg-surface-2/60 text-sm",
+        "relative flex gap-3 rounded-lg border border-dashed border-muted/60 bg-surface-2/60 text-sm",
         visual && !compact ? "min-h-48 flex-col items-center justify-center p-8 text-center" : "items-start p-4",
         className,
       )}

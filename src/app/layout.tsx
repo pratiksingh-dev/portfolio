@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { GeistSans } from "geist/font/sans";
+import "@fontsource-variable/archivo/wdth.css";
 import { GeistMono } from "geist/font/mono";
 import { Providers } from "@/components/theme/theme-provider";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -26,19 +26,19 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F7F7F4" },
-    { media: "(prefers-color-scheme: dark)", color: "#151619" },
+    { media: "(prefers-color-scheme: light)", color: "#F5F8F9" },
+    { media: "(prefers-color-scheme: dark)", color: "#0E171E" },
   ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${GeistSans.variable} ${GeistMono.variable}`}>
+    <html lang="en" suppressHydrationWarning className={GeistMono.variable}>
       <body className="min-h-dvh">
         <Providers>
           <a
             href="#main"
-            className="sr-only fixed top-3 left-3 z-[70] rounded-full bg-fg px-4 py-2 text-sm text-bg focus:not-sr-only"
+            className="sr-only fixed top-3 left-3 z-[70] rounded-md bg-fg px-4 py-2 text-sm text-bg focus:not-sr-only"
           >
             Skip to content
           </a>

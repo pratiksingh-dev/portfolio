@@ -38,9 +38,9 @@ export function ProcessLoop({ className }: { className?: string }) {
   }, [inView]);
 
   return (
-    <div ref={ref} className={cn("rounded-xl border border-border bg-surface p-4 shadow-soft sm:p-5", className)}>
+    <div ref={ref} className={cn("rounded-2xl border-2 border-border-strong bg-surface p-4 sm:p-5", className)}>
       <div className="flex items-center justify-between">
-        <p className="label text-[0.6875rem]">How I work</p>
+        <p className="text-[0.9375rem] font-semibold">How I work</p>
         <p className="font-mono text-[0.6875rem] text-muted" aria-hidden>
           0{active + 1} / 0{process.length}
         </p>
@@ -60,22 +60,22 @@ export function ProcessLoop({ className }: { className?: string }) {
                 aria-pressed={isActive}
                 className={cn(
                   "group relative flex w-full flex-col items-start gap-2 rounded-lg px-1.5 py-2.5 text-left transition-colors duration-200",
-                  isActive ? "bg-accent-soft" : "hover:bg-surface-2",
+                  isActive ? "bg-fg text-bg" : "hover:bg-surface-2",
                 )}
               >
-                <span className="relative flex h-0.5 w-full overflow-hidden rounded-full bg-border">
+                <span className={cn("relative flex h-[3px] w-full overflow-hidden rounded-full", isActive ? "bg-bg/25" : "bg-border")}>
                   <motion.span
-                    className="absolute inset-0 origin-left bg-accent"
+                    className={cn("absolute inset-0 origin-left", isActive ? "bg-bg" : "bg-accent")}
                     initial={false}
                     animate={{ scaleX: isLit ? 1 : 0 }}
                     transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                   />
                 </span>
-                <span className="font-mono text-[0.625rem] text-muted">0{i + 1}</span>
+                <span className={cn("font-mono text-[0.625rem]", isActive ? "text-bg/70" : "text-muted")}>0{i + 1}</span>
                 <span
                   className={cn(
                     "w-full font-mono text-[0.625rem] font-medium tracking-[0.02em] uppercase transition-colors duration-200 sm:text-[0.6875rem]",
-                    isActive ? "text-accent" : "text-fg",
+                    isActive ? "text-bg" : "text-fg",
                   )}
                 >
                   {step.label}
@@ -92,7 +92,7 @@ export function ProcessLoop({ className }: { className?: string }) {
           initial={{ opacity: 0, y: 4 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.2 }}
-          className="text-sm text-muted"
+          className="text-[0.9375rem] text-muted"
         >
           {process[active].detail}
         </motion.p>

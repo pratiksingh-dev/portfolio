@@ -24,18 +24,12 @@ export const projects: Project[] = [
     period: "2026",
     role: "Product & User Research",
     status: "Shipped",
+    tone: "sky",
     contribution: "Collaborative — with PMs and SPMs at Olyv",
     summary:
       "Found that borrowers who chose a single lender were rejected far more often, and shipped changes that made the better choice the easier one.",
     metric: { value: "10% → 7%", label: "single-lender selections" },
-    preview: {
-      kind: "bars",
-      caption: "Rejection rate by lenders selected",
-      items: [
-        { label: "1 lender", value: 65, display: "~65%", highlight: true },
-        { label: "2 lenders", value: 50, display: "~50%" },
-      ],
-    },
+    preview: { kind: "concept", id: "lender" },
     intro:
       "In Olyv's lending flow, borrowers choose which lenders to apply to. Funnel analysis showed that how many lenders they picked was tied to whether they were approved. We shipped an approval-probability indicator and a “Select All” option, and single-lender selections fell from about 10% to about 7%.",
     highlights: [
@@ -140,18 +134,12 @@ export const projects: Project[] = [
     period: "2026",
     role: "Product & User Research",
     status: "Experiment",
+    tone: "butter",
     contribution: "Ran the experiment · details to confirm",
     summary:
       "A 50/50 A/B test of EMI repayment messages tailored by borrower risk and localised into six languages.",
     metric: { value: "+45%", label: "average click-through" },
-    preview: {
-      kind: "bars",
-      caption: "Average CTR, control indexed to 100",
-      items: [
-        { label: "Control", value: 100, display: "100" },
-        { label: "Variant", value: 145, display: "145", highlight: true },
-      ],
-    },
+    preview: { kind: "concept", id: "emi" },
     intro:
       "Repayment reminders are one of the main ways a lender talks to borrowers. I ran a 50/50 A/B experiment comparing standard communication with messages segmented by borrower risk and localised into six languages. Average click-through rose 45%.",
     highlights: [
@@ -229,15 +217,12 @@ export const projects: Project[] = [
     period: "2026",
     role: "Product & User Research",
     status: "Internal tool",
+    tone: "mist",
     contribution: "Built it · adopted by product leadership",
     summary:
       "An AI research hub over research, feedback and Confluence, plus an automated feed linking each release to business impact.",
     metric: { value: "CPO", label: "Director of Design and PMs use it" },
-    preview: {
-      kind: "flow",
-      caption: "Sources → AI hub → product team",
-      steps: ["Research", "Feedback", "Confluence", "AI hub", "CPO · Design · PMs"],
-    },
+    preview: { kind: "concept", id: "ai-hub" },
     intro:
       "I built an AI-powered research hub that brings together Confluence, user research and customer feedback, and lets the team ask questions in plain language to surface insights and product opportunities. Alongside it, an automated Jira-integrated feed connects feature releases to business impact. It is used by the CPO, the Director of Design and the PM team.",
     highlights: [
@@ -308,15 +293,12 @@ export const projects: Project[] = [
     period: "Sep 2024 – Dec 2025",
     role: "Co-founder, Product",
     status: "Prototype",
+    tone: "peach",
     contribution: "Co-founder · led a cross-functional team of 4",
     summary:
       "Co-founded a startup studio for early-stage founders, and led an AI competitor-intelligence product from idea to prototype.",
     metric: { value: "Team of 4", label: "product, design and development" },
-    preview: {
-      kind: "flow",
-      caption: "Idea → validation → prototype",
-      steps: ["Ideation", "Validation", "Prototype", "Partial build"],
-    },
+    preview: { kind: "concept", id: "competitor" },
     intro:
       "HelpStartup began as a student organisation and became a startup studio building AI-powered solutions for early-stage founders. As co-founder on the product side, I led discovery, problem validation and scoping for an AI competitor-intelligence platform built on Meta Ad Library data, and took a four-person team from ideation to prototype and partial development.",
     highlights: [
@@ -403,9 +385,10 @@ export const projects: Project[] = [
     period: "To confirm",
     role: "To confirm",
     status: "To confirm",
+    tone: "mint",
     contribution: "Independent project · details to add",
     summary: "An outfit recommendation platform. Add a one-line description of what it does and for whom.",
-    preview: { kind: "placeholder", caption: "Add a screenshot of FYPI" },
+    preview: { kind: "concept", id: "fypi" },
     intro: "FYPI is an outfit recommendation platform. Add an introduction: the idea, who it is for, and where it stands today.",
     caseStudy: {
       solution: [todo("screenshot", "Product screenshots", "The main recommendation flow.")],

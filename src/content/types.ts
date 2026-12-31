@@ -82,9 +82,16 @@ export type CaseSectionKey =
   | "results"
   | "learnings";
 
-/** What the small preview next to a project row shows. */
+/** Pastel surface used for a project's card and case-study header. */
+export type Tone = "sky" | "mist" | "butter" | "peach" | "mint";
+
+/** Illustrated concept screens (see components/concepts). */
+export type ConceptId = "lender" | "emi" | "ai-hub" | "competitor" | "fypi";
+
+/** What a project's preview shows. */
 export type Preview =
   | { kind: "image"; src: string; alt: string }
+  | { kind: "concept"; id: ConceptId }
   | { kind: "bars"; items: { label: string; value: number; display?: string; highlight?: boolean }[]; caption: string }
   | { kind: "compare"; before: number; after: number; beforeLabel: string; afterLabel: string; caption: string }
   | { kind: "flow"; steps: string[]; caption: string }
@@ -100,6 +107,7 @@ export type Project = {
   period: string;
   role: string;
   status: Status;
+  tone: Tone;
   /** One honest line on what was mine and what was shared. */
   contribution: string;
   /** One or two sentences for the homepage row. */
@@ -147,6 +155,8 @@ export type BuiltItem = {
 
 export type Principle = {
   id: string;
+  /** One or two words for the tab. */
+  short: string;
   title: string;
   body: string;
   example?: { label: string; body: string; href?: string };

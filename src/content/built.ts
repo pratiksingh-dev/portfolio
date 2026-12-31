@@ -15,7 +15,7 @@ export const built: BuiltItem[] = [
     context: "Independent",
     contribution: "Add your role",
     link: { note: "Add the product link" },
-    preview: { kind: "placeholder", caption: "Add a FYPI screenshot" },
+    preview: { kind: "concept", id: "fypi" },
     caseStudy: "fypi",
   },
   {
@@ -28,11 +28,7 @@ export const built: BuiltItem[] = [
     context: "HelpStartup",
     contribution: "Co-founder · led discovery, scoping and a team of 4",
     link: { note: "Prototype · not publicly launched" },
-    preview: {
-      kind: "flow",
-      caption: "Ad Library → AI → insights",
-      steps: ["Meta Ad Library", "AI analysis", "Insights"],
-    },
+    preview: { kind: "concept", id: "competitor" },
     caseStudy: "helpstartup",
   },
   {
@@ -45,11 +41,7 @@ export const built: BuiltItem[] = [
     context: "Olyv",
     contribution: "Built it",
     link: { note: "Internal tool · not public" },
-    preview: {
-      kind: "flow",
-      caption: "Sources → hub → team",
-      steps: ["Research", "Feedback", "Confluence", "AI hub"],
-    },
+    preview: { kind: "concept", id: "ai-hub" },
     caseStudy: "ai-research-platform",
   },
   {

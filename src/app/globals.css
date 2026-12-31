@@ -7,39 +7,70 @@
    Design tokens
    ------------------------------------------------------------------ */
 :root {
-  --bg: #f7f7f4;
-  --fg: #171717;
-  --muted: #737373;
+  /* Cool paper, navy ink, deep teal-blue accent */
+  --bg: #f5f8f9;
+  --fg: #13202a;
+  --muted: #4f5f6b;
   --surface: #ffffff;
-  --surface-2: #f0f0ec;
-  --border: #e8e8e4;
-  --border-strong: #d6d6d0;
-  --accent: #2f54eb;
+  --surface-2: #e9f1f4;
+  --border: #d6e0e5;
+  --border-strong: #13202a;
+  --accent: #0b5f86;
   --accent-fg: #ffffff;
-  --accent-soft: rgb(47 84 235 / 0.08);
-  --chart-muted: #c9c9c2;
-  --shadow-sm: 0 1px 2px rgb(23 23 23 / 0.04), 0 1px 1px rgb(23 23 23 / 0.03);
-  --shadow-md: 0 8px 24px -8px rgb(23 23 23 / 0.12), 0 2px 6px rgb(23 23 23 / 0.04);
-  --ring: rgb(47 84 235 / 0.45);
+  --accent-soft: #e1eff5;
+  --chart-muted: #c3d2d9;
+  --pencil: #d62f1f;
+
+  /* Pastel project surfaces (text on them stays ink) */
+  --sky: #a6dbee;
+  --mist: #dfe9ed;
+  --butter: #ffe08a;
+  --peach: #f9c6b4;
+  --mint: #bfe6d2;
+  --on-pastel: #13202a;
+  --on-pastel-muted: #2c3c47;
+
+  --ok-bg: #d7eee3;
+  --ok-fg: #1a6f61;
+  --warn-bg: #ffe9a8;
+  --warn-fg: #6b4800;
+
+  --shadow-sm: 0 1px 2px rgb(19 32 42 / 0.06);
+  --shadow-md: 0 18px 40px -18px rgb(19 32 42 / 0.28);
+  --ring: rgb(11 95 134 / 0.45);
   color-scheme: light;
 }
 
 .dark {
-  --bg: #151619;
-  --fg: #f5f5f5;
-  --muted: #a0a2a8;
-  --surface: #202226;
-  --surface-2: #1b1c20;
-  --border: #303238;
-  --border-strong: #42454d;
-  /* Same electric blue, lifted slightly so it keeps contrast on dark */
-  --accent: #6d8bff;
-  --accent-fg: #0f1014;
-  --accent-soft: rgb(109 139 255 / 0.12);
-  --chart-muted: #4a4d55;
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3);
-  --shadow-md: 0 12px 32px -12px rgb(0 0 0 / 0.6), 0 2px 6px rgb(0 0 0 / 0.25);
-  --ring: rgb(109 139 255 / 0.55);
+  --bg: #0e171e;
+  --fg: #eaf1f4;
+  --muted: #9fb1bb;
+  --surface: #16222b;
+  --surface-2: #1c2b35;
+  --border: #283843;
+  --border-strong: #eaf1f4;
+  --accent: #5cb7e0;
+  --accent-fg: #0e171e;
+  --accent-soft: #15303d;
+  --chart-muted: #364955;
+  --pencil: #ff6a57;
+
+  --sky: #173b4b;
+  --mist: #1a2832;
+  --butter: #3a3116;
+  --peach: #3c2620;
+  --mint: #16352a;
+  --on-pastel: #eaf1f4;
+  --on-pastel-muted: #b6c6cf;
+
+  --ok-bg: #173a30;
+  --ok-fg: #7fd6bb;
+  --warn-bg: #3d3214;
+  --warn-fg: #ffd36b;
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 18px 40px -18px rgb(0 0 0 / 0.7);
+  --ring: rgb(92 183 224 / 0.55);
   color-scheme: dark;
 }
 
@@ -55,8 +86,21 @@
   --color-accent-fg: var(--accent-fg);
   --color-accent-soft: var(--accent-soft);
   --color-chart-muted: var(--chart-muted);
+  --color-pencil: var(--pencil);
+  --color-sky: var(--sky);
+  --color-mist: var(--mist);
+  --color-butter: var(--butter);
+  --color-peach: var(--peach);
+  --color-mint: var(--mint);
+  --color-on-pastel: var(--on-pastel);
+  --color-on-pastel-muted: var(--on-pastel-muted);
+  --color-ok-bg: var(--ok-bg);
+  --color-ok-fg: var(--ok-fg);
+  --color-warn-bg: var(--warn-bg);
+  --color-warn-fg: var(--warn-fg);
 
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
   --shadow-soft: var(--shadow-sm);
@@ -78,7 +122,6 @@ body {
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-sans);
-  font-feature-settings: "ss01", "cv11";
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -96,19 +139,42 @@ body {
   border-radius: 4px;
 }
 
+/* Heavy, slightly wide display type for headings */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 750;
+  font-stretch: 112%;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+}
+
+/* Dotted canvas behind mockups */
+@utility dotted {
+  background-image: radial-gradient(var(--border) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+
+/* Graph-paper grid used for "pencil" overlays */
+@utility graph-paper {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--accent) 14%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--accent) 14%, transparent) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
 /* Section label: compact mono metadata */
 @utility label {
   font-family: var(--font-mono);
   font-size: 0.75rem;
   line-height: 1rem;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--muted);
 }
 
 @utility container-page {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1280px;
   margin-inline: auto;
   padding-inline: 1.25rem;
   @media (width >= 48rem) {

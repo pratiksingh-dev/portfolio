@@ -30,14 +30,14 @@ export function BuiltGallery({ items }: { items: BuiltItem[] }) {
               aria-pressed={active}
               onClick={() => setFilter(f)}
               className={cn(
-                "relative rounded-full px-3.5 py-1.5 text-sm transition-colors duration-200",
-                active ? "text-bg" : "text-muted hover:text-fg",
+                "relative rounded-md border-2 border-border-strong px-4 py-2 text-[0.9375rem] font-semibold transition-colors duration-200",
+                active ? "text-bg" : "text-fg hover:bg-surface-2",
               )}
             >
               {active && (
                 <motion.span
                   layoutId="built-filter"
-                  className="absolute inset-0 rounded-full bg-fg"
+                  className="absolute -inset-[2px] rounded-md bg-fg"
                   transition={{ type: "spring", stiffness: 480, damping: 40 }}
                 />
               )}
@@ -50,7 +50,7 @@ export function BuiltGallery({ items }: { items: BuiltItem[] }) {
         })}
       </div>
 
-      <motion.ul layout className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <motion.ul layout className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 [&>*]:min-w-0">
         <AnimatePresence mode="popLayout" initial={false}>
           {shown.map((item) => (
             <motion.li
@@ -76,7 +76,7 @@ function BuiltCard({ item }: { item: BuiltItem }) {
   const href = item.link && "href" in item.link ? item.link : null;
 
   return (
-    <article className="group flex h-full flex-col rounded-xl border border-border bg-surface p-3 transition-[border-color,box-shadow] duration-200 hover:border-border-strong hover:shadow-lift">
+    <article className="group flex h-full flex-col rounded-2xl border-2 border-border bg-surface p-3 transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-border-strong hover:shadow-lift">
       <div className="overflow-hidden rounded-lg">
         <div className="transition-transform duration-500 ease-out group-hover:scale-[1.02]">
           <ProjectPreview preview={item.preview} size="sm" className="aspect-[16/10] rounded-lg border-0 bg-surface-2" />
@@ -86,10 +86,10 @@ function BuiltCard({ item }: { item: BuiltItem }) {
       <div className="flex flex-1 flex-col px-2 pt-4 pb-1">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <p className="label text-[0.6875rem]">
+            <p className="text-sm font-medium text-muted">
               {item.type} · {item.context}
             </p>
-            <h3 className="mt-1.5 text-lg font-semibold tracking-[-0.015em]">{item.name}</h3>
+            <h3 className="display mt-2 text-[1.5rem]">{item.name}</h3>
           </div>
           <StatusBadge status={item.status} className="mt-0.5 shrink-0" />
         </div>
@@ -114,7 +114,7 @@ function BuiltCard({ item }: { item: BuiltItem }) {
                   {item.technology?.length ? (
                     item.technology.join(", ")
                   ) : (
-                    <span className="rounded border border-dashed border-border-strong px-1.5 text-muted">To add</span>
+                    <span className="rounded border border-dashed border-muted/60 px-1.5 text-muted">To add</span>
                   )}
                 </dd>
                 <dt className="text-muted">Link</dt>

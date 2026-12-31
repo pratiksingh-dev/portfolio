@@ -51,19 +51,19 @@ function Chapter({
   return (
     <li className="relative grid gap-x-8 pb-4 md:grid-cols-4">
       <div className="hidden pt-5 md:block">
-        <p className="font-mono text-xs text-muted">{c.period}</p>
+        <p className="pt-2 text-[0.9375rem] font-medium text-muted">{c.period}</p>
       </div>
 
       <div className="relative pl-10 md:col-span-3">
         {/* Node on the spine */}
         <span
           className={cn(
-            "absolute top-[1.4rem] left-1.5 grid size-3 place-items-center rounded-full border-2 bg-bg transition-colors duration-200",
+            "absolute top-[1.85rem] left-1 grid size-4 place-items-center rounded-full border-[3px] bg-bg transition-colors duration-200",
             isOpen ? "border-accent" : "border-border-strong",
           )}
           aria-hidden
         >
-          {isCurrent && <span className="size-1 rounded-full bg-accent" />}
+          {isCurrent && <span className="size-1.5 rounded-full bg-accent" />}
         </span>
 
         <h3>
@@ -73,8 +73,8 @@ function Chapter({
             aria-controls={panelId}
             onClick={onToggle}
             className={cn(
-              "group flex w-full items-start justify-between gap-4 rounded-lg border px-4 py-4 text-left transition-[background-color,border-color] duration-200 md:px-5",
-              isOpen ? "border-border bg-surface shadow-soft" : "border-transparent hover:border-border hover:bg-surface",
+              "group flex w-full items-start justify-between gap-4 rounded-xl border-2 px-4 py-5 text-left transition-[background-color,border-color] duration-200 md:px-5",
+              isOpen ? "border-border-strong bg-surface" : "border-transparent hover:border-border hover:bg-surface",
             )}
           >
             <span className="min-w-0">
@@ -87,13 +87,13 @@ function Chapter({
                   {c.period}
                 </span>
               </span>
-              <span className="mt-1.5 block text-lg font-semibold tracking-[-0.015em] md:text-xl">{c.title}</span>
-              <span className="mt-1 block text-[0.9375rem] text-muted">{c.oneLiner}</span>
+              <span className="display mt-2 block text-[1.375rem] md:text-[1.75rem]">{c.title}</span>
+              <span className="mt-2 block text-[1.0625rem] text-muted">{c.oneLiner}</span>
             </span>
             <span
               className={cn(
-                "mt-1 grid size-8 shrink-0 place-items-center rounded-full border border-border transition-[transform,background-color,color,border-color] duration-300",
-                isOpen ? "rotate-45 border-fg bg-fg text-bg" : "group-hover:border-fg",
+                "mt-1 grid size-10 shrink-0 place-items-center rounded-md border-2 border-border-strong transition-[transform,background-color,color,border-color] duration-300",
+                isOpen ? "rotate-45 bg-fg text-bg" : "",
               )}
               aria-hidden
             >
@@ -121,7 +121,7 @@ function Chapter({
                   const items = c[g.key];
                   return (
                     <div key={g.key}>
-                      <p className="label text-[0.6875rem]">{g.label}</p>
+                      <p className="text-sm font-semibold text-accent">{g.label}</p>
                       {items.length ? (
                         <ul className="mt-2.5 space-y-2">
                           {items.map((item) => (
@@ -132,7 +132,7 @@ function Chapter({
                           ))}
                         </ul>
                       ) : (
-                        <p className="mt-2.5 rounded-md border border-dashed border-border-strong px-3 py-2 text-sm text-muted">
+                        <p className="mt-2.5 rounded-md border border-dashed border-muted/60 px-3 py-2 text-sm text-muted">
                           To add
                         </p>
                       )}

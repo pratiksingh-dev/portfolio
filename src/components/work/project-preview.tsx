@@ -2,6 +2,7 @@ import Image from "next/image";
 import { ImageIcon } from "lucide-react";
 import type { Preview } from "@/content/types";
 import { cn } from "@/lib/utils";
+import { Concept } from "@/components/concepts/concepts";
 
 /**
  * Preview for a project or experiment.
@@ -37,6 +38,12 @@ export function ProjectPreview({
           sizes={lg ? "(min-width: 1024px) 420px, 100vw" : "(min-width: 768px) 33vw, 100vw"}
           className="object-cover"
         />
+      ) : preview.kind === "concept" ? (
+        <div className="relative flex-1 overflow-hidden bg-surface-2">
+          <div className="absolute top-6 left-1/2 origin-top -translate-x-1/2 scale-[0.8]">
+            <Concept id={preview.id} />
+          </div>
+        </div>
       ) : (
         <>
           {label && (

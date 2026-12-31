@@ -4,7 +4,7 @@ import { JourneyTimeline } from "@/components/home/journey-timeline";
 import { BuiltGallery } from "@/components/home/built-gallery";
 import { PrinciplesList } from "@/components/home/principles-list";
 import { AboutSection } from "@/components/home/about-section";
-import { ProjectRows } from "@/components/work/project-rows";
+import { ProjectCards } from "@/components/work/project-cards";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Reveal } from "@/components/ui/reveal";
 import { projects } from "@/content/projects";
@@ -22,21 +22,18 @@ export default function HomePage() {
       <main id="main" data-page="home" tabIndex={-1} className="outline-none">
         <Hero />
 
-        <section id="work" aria-labelledby="work-title" className="container-page scroll-mt-14 py-16 md:py-24">
+        <section id="work" aria-labelledby="work-title" className="container-page scroll-mt-16 py-20 md:py-28">
           <SectionHeading
-            index="01"
-            label="Selected work"
-            title={<span id="work-title">Problems I&apos;ve worked on, and what changed.</span>}
-            description="Research, experiments and products, from fintech to my own builds. Each one opens into a full case study."
+            title={<span id="work-title">Selected work</span>}
+            description="Research that turned into shipped changes, experiments and products I've built. The phone screens are illustrations I drew to explain each idea, not screenshots of Olyv's app."
           />
-          <ProjectRows projects={projects} />
+          <ProjectCards projects={projects} />
         </section>
 
-        <section id="journey" aria-labelledby="journey-title" className="container-page scroll-mt-14 py-16 md:py-24">
+        <section id="journey" aria-labelledby="journey-title" className="container-page scroll-mt-16 py-20 md:py-28">
           <SectionHeading
-            index="02"
             label="Journey"
-            title={<span id="journey-title">From a student community to shipped product.</span>}
+            title={<span id="journey-title">From a student community to shipped product</span>}
             description="Four chapters. Open any of them to see what I was doing, what I built and what came out of it."
           />
           <Reveal>
@@ -44,11 +41,10 @@ export default function HomePage() {
           </Reveal>
         </section>
 
-        <section id="experiments" aria-labelledby="experiments-title" className="container-page scroll-mt-14 py-16 md:py-24">
+        <section id="experiments" aria-labelledby="experiments-title" className="container-page scroll-mt-16 py-20 md:py-28">
           <SectionHeading
-            index="03"
             label="Experiments"
-            title={<span id="experiments-title">Beyond the job description.</span>}
+            title={<span id="experiments-title">Beyond the job description</span>}
             description="Products, internal tools and experiments I've built because something should exist. Status is stated plainly: prototypes are called prototypes."
           />
           <Reveal>
@@ -56,19 +52,18 @@ export default function HomePage() {
           </Reveal>
         </section>
 
-        <section id="thinking" aria-labelledby="thinking-title" className="container-page scroll-mt-14 py-16 md:py-24">
+        <section id="thinking" aria-labelledby="thinking-title" className="container-page scroll-mt-16 py-20 md:py-28">
           <SectionHeading
-            index="04"
-            label="How I think"
-            title={<span id="thinking-title">A few things I hold to, and where they showed up.</span>}
+            title={<span id="thinking-title">How I think</span>}
+            description="Six ideas I keep coming back to, each with the place it showed up in my work."
           />
           <Reveal>
             <PrinciplesList principles={principles} />
           </Reveal>
         </section>
 
-        <section id="about" aria-labelledby="about-title" className="container-page scroll-mt-14 py-16 md:py-24">
-          <SectionHeading index="05" label="About" title={<span id="about-title">Hi, I&apos;m Pratik.</span>} />
+        <section id="about" aria-labelledby="about-title" className="container-page scroll-mt-16 py-20 md:py-28">
+          <SectionHeading label="About" title={<span id="about-title">Hi, I&apos;m Pratik</span>} />
           <AboutSection />
         </section>
       </main>

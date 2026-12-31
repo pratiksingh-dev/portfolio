@@ -12,7 +12,7 @@ export function AboutSection() {
     <div className="grid gap-12 lg:grid-cols-12">
       <Reveal className="lg:col-span-4">
         {photo ? (
-          <div className="relative aspect-[4/5] overflow-hidden rounded-xl border border-border bg-surface-2">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border-2 border-border-strong bg-surface-2">
             <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1024px) 380px, 100vw" className="object-cover" />
           </div>
         ) : (
@@ -20,7 +20,7 @@ export function AboutSection() {
             kind="photo"
             label="A casual photo of Pratik"
             hint="Set site.aboutPhoto in src/content/site.ts"
-            className="aspect-[4/5]"
+            className="aspect-[4/5] rounded-2xl bg-mint/50"
           />
         )}
         <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
@@ -50,7 +50,7 @@ export function AboutSection() {
         <Reveal delay={0.05}>
           <dl className="mt-12 grid gap-x-8 gap-y-8 border-t border-border pt-8 sm:grid-cols-2">
             <div>
-              <dt className="label text-[0.6875rem]">Education</dt>
+              <dt className="text-sm font-semibold text-accent">Education</dt>
               <dd className="mt-2.5">
                 <span className="block font-medium">{about.education.degree}</span>
                 <span className="block text-muted">
@@ -59,10 +59,10 @@ export function AboutSection() {
               </dd>
             </div>
             <div>
-              <dt className="label text-[0.6875rem]">Experience across</dt>
+              <dt className="text-sm font-semibold text-accent">Experience across</dt>
               <dd className="mt-2.5 flex flex-wrap gap-1.5">
                 {about.areas.map((a) => (
-                  <span key={a} className="rounded-full border border-border bg-surface px-2.5 py-0.5 text-sm">
+                  <span key={a} className="rounded-md bg-surface-2 px-2.5 py-1 text-sm font-medium">
                     {a}
                   </span>
                 ))}
@@ -70,12 +70,12 @@ export function AboutSection() {
             </div>
             {about.toolkit.map((t) => (
               <div key={t.group}>
-                <dt className="label text-[0.6875rem]">{t.group}</dt>
+                <dt className="text-sm font-semibold text-accent">{t.group}</dt>
                 <dd className="mt-2.5 text-[0.9375rem] text-muted">{t.items.join(" · ")}</dd>
               </div>
             ))}
             <div>
-              <dt className="label text-[0.6875rem]">Recognition</dt>
+              <dt className="text-sm font-semibold text-accent">Recognition</dt>
               <dd className="mt-2.5">
                 <ul className="space-y-1.5 text-[0.9375rem] text-muted">
                   {recognition.map((r) => (
@@ -85,7 +85,7 @@ export function AboutSection() {
               </dd>
             </div>
             <div>
-              <dt className="label text-[0.6875rem]">Certificates</dt>
+              <dt className="text-sm font-semibold text-accent">Certificates</dt>
               <dd className="mt-2.5">
                 <ul className="space-y-1.5 text-[0.9375rem] text-muted">
                   {about.certificates.map((c) => (

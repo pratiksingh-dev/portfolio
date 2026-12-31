@@ -32,9 +32,10 @@ export function SiteHeader() {
     if (!onHome) return;
     const main = document.querySelector<HTMLElement>("[data-page='home']");
     if (!main) return;
-    const sections = nav
-      .map((n) => main.querySelector<HTMLElement>(`#${n.id}`) ?? document.getElementById(n.id))
-      .filter((el): el is HTMLElement => !!el);
+    // Observe every section (including ones not in the nav, like "How I think")
+    const sections = [...main.querySelectorAll<HTMLElement>("section[id]"), document.getElementById("contact")].filter(
+      (el): el is HTMLElement => !!el,
+    );
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => e.isIntersecting && setActive(e.target.id));
@@ -79,27 +80,27 @@ export function SiteHeader() {
       className={cn(
         "sticky top-0 z-50 border-b transition-[background-color,border-color,backdrop-filter] duration-300",
         compact || open
-          ? "border-border bg-bg/80 backdrop-blur-md supports-[backdrop-filter]:bg-bg/70"
-          : "border-transparent bg-transparent",
+          ? "border-border bg-bg/85 backdrop-blur-md"
+          : "border-border bg-bg",
       )}
     >
       <div
         className={cn(
           "container-page flex items-center justify-between transition-[height] duration-300 ease-out",
-          compact ? "h-14" : "h-[4.5rem]",
+          compact ? "h-16" : "h-[5.5rem]",
         )}
       >
         <Link
           href="/"
           transitionTypes={onHome ? undefined : back}
-          className="group font-mono text-[0.8125rem] font-medium tracking-[0.08em] text-fg"
+          className="group display text-xl tracking-[-0.02em] text-fg md:text-[1.375rem]"
           aria-label={`${site.name}, home`}
         >
-          PRATIK SINGH
+          Pratik Singh
           <span className="inline-block text-accent transition-transform duration-200 group-hover:translate-x-0.5">.</span>
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-1 md:flex lg:gap-3">
           {nav.map((item) => {
             const isActive = shownActive === item.id;
             return (
@@ -109,14 +110,14 @@ export function SiteHeader() {
                 transitionTypes={onHome ? undefined : back}
                 aria-current={isActive ? "location" : undefined}
                 className={cn(
-                  "relative rounded-full px-3 py-1.5 text-sm transition-colors duration-200",
+                  "relative px-2.5 py-2 text-[1.0625rem] transition-colors duration-200",
                   isActive ? "text-fg" : "text-muted hover:text-fg",
                 )}
               >
                 {isActive && (
                   <motion.span
                     layoutId="nav-active"
-                    className="absolute inset-0 -z-10 rounded-full bg-surface ring-1 ring-border"
+                    className="absolute inset-x-2.5 -bottom-0.5 h-[3px] rounded-full bg-accent"
                     transition={{ type: "spring", stiffness: 480, damping: 40 }}
                   />
                 )}
@@ -131,7 +132,7 @@ export function SiteHeader() {
         <button
           ref={buttonRef}
           type="button"
-          className="grid size-10 place-items-center rounded-full text-fg transition-colors hover:bg-surface md:hidden"
+          className="grid size-11 place-items-center rounded-md border-2 border-border-strong text-fg transition-colors hover:bg-surface md:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -151,7 +152,7 @@ export function SiteHeader() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="h-[calc(100dvh-3.5rem)] border-t border-border bg-bg md:hidden"
+            className="h-[calc(100dvh-4rem)] border-t border-border bg-bg md:hidden"
           >
             <nav aria-label="Mobile" className="container-page flex flex-col pt-4">
               {nav.map((item, i) => (
@@ -165,7 +166,7 @@ export function SiteHeader() {
                     href={`/#${item.id}`}
                     transitionTypes={onHome ? undefined : back}
                     onClick={() => setOpen(false)}
-                    className="flex items-baseline justify-between border-b border-border py-4 text-2xl font-medium tracking-tight"
+                    className="display flex items-baseline justify-between border-b border-border py-5 text-3xl"
                   >
                     {item.label}
                     <span className="font-mono text-xs text-muted">0{i + 1}</span>
