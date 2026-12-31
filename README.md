@@ -1,18 +1,15 @@
-# Grid World portfolio
+# Pratik Singh — portfolio
 
-A portfolio you can walk around in. Visitors move a small orange square across a grid
-(arrow keys / WASD, click a cell, swipe, or the on-screen pad on phones). Each coloured
-tile is a project, About, Skills or Contact; stepping onto it opens the details.
-A **Plain view** button (also at `/#plain`) shows everything as a normal page.
+A simple one-page portfolio with small interactive details: words that rise in,
+numbers that count up, projects that open in place with animated charts, a
+copy-email button, hover effects, magnetic buttons and a custom cursor on desktop.
 
 ## Edit the content
-All text lives in **`content.js`**: name, role, intro, email, links and every tile.
-Each tile has a grid position (`x`, `y`) and size (`w`, `h`). Add or remove tiles freely.
+All text is in `index.html`. Styles are in `styles.css`, interactions in `script.js`.
 
-## Deploy on Vercel
-1. On vercel.com: **Add New → Project**, import `pratiksingh-dev/portfolio`.
-2. Framework preset: **Other**. Leave the build command and output directory empty.
-3. Deploy. Every push to `main` then redeploys automatically, and every pull request gets a preview link.
+## Deploy
+Hosted on Vercel. Every push to `main` redeploys automatically (framework preset
+"Other", no build command).
 
 ## Run locally
 Open `index.html` in a browser. No build step.
