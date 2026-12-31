@@ -13,7 +13,7 @@ type Props = {
 
 export const buttonClasses = (variant: "primary" | "secondary" = "primary", className?: string) =>
   cn(
-    "group inline-flex h-14 items-center gap-2.5 rounded-md px-6 text-[1.0625rem] font-semibold transition-[background-color,color,border-color,transform] duration-200 active:scale-[0.98]",
+    "group inline-flex h-14 items-center gap-2.5 rounded-lg px-6 text-[1.0625rem] font-semibold transition-[background-color,color,border-color,transform] duration-200 active:scale-[0.98]",
     variant === "primary"
       ? "bg-fg text-bg hover:bg-accent hover:text-accent-fg"
       : "border-2 border-border-strong bg-surface text-fg hover:bg-surface-2",

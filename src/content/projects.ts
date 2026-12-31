@@ -24,7 +24,7 @@ export const projects: Project[] = [
     period: "2026",
     role: "Product & User Research",
     status: "Shipped",
-    tone: "sky",
+    tone: "lavender",
     contribution: "Collaborative — with PMs and SPMs at Olyv",
     summary:
       "Found that borrowers who chose a single lender were rejected far more often, and shipped changes that made the better choice the easier one.",
@@ -134,7 +134,7 @@ export const projects: Project[] = [
     period: "2026",
     role: "Product & User Research",
     status: "Experiment",
-    tone: "butter",
+    tone: "apricot",
     contribution: "Ran the experiment · details to confirm",
     summary:
       "A 50/50 A/B test of EMI repayment messages tailored by borrower risk and localised into six languages.",
@@ -217,7 +217,7 @@ export const projects: Project[] = [
     period: "2026",
     role: "Product & User Research",
     status: "Internal tool",
-    tone: "mist",
+    tone: "powder",
     contribution: "Built it · adopted by product leadership",
     summary:
       "An AI research hub over research, feedback and Confluence, plus an automated feed linking each release to business impact.",
@@ -293,7 +293,7 @@ export const projects: Project[] = [
     period: "Sep 2024 – Dec 2025",
     role: "Co-founder, Product",
     status: "Prototype",
-    tone: "peach",
+    tone: "rose",
     contribution: "Co-founder · led a cross-functional team of 4",
     summary:
       "Co-founded a startup studio for early-stage founders, and led an AI competitor-intelligence product from idea to prototype.",
@@ -385,7 +385,7 @@ export const projects: Project[] = [
     period: "To confirm",
     role: "To confirm",
     status: "To confirm",
-    tone: "mint",
+    tone: "sage",
     contribution: "Independent project · details to add",
     summary: "An outfit recommendation platform. Add a one-line description of what it does and for whom.",
     preview: { kind: "concept", id: "fypi" },

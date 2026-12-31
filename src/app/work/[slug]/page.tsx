@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ViewTransition } from "react";
+import { PageShell } from "@/components/layout/page-shell";
 import { CaseStudy } from "@/components/case-study/case-study";
 import { getAdjacent, getProject, projects } from "@/content/projects";
 import { site } from "@/content/site";
@@ -28,14 +28,8 @@ export default async function WorkPage({ params }: PageProps<"/work/[slug]">) {
   const { prev, next } = getAdjacent(slug);
 
   return (
-    <ViewTransition
-      enter={{ "nav-forward": "nav-forward", "nav-back": "nav-back", default: "none" }}
-      exit={{ "nav-forward": "nav-forward", "nav-back": "nav-back", default: "none" }}
-      default="none"
-    >
-      <main id="main" tabIndex={-1} className="outline-none">
-        <CaseStudy project={project} prev={prev} next={next} />
-      </main>
-    </ViewTransition>
+    <PageShell>
+      <CaseStudy project={project} prev={prev} next={next} />
+    </PageShell>
   );
 }

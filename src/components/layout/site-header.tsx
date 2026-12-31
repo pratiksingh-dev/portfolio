@@ -7,14 +7,12 @@ import { Menu, X } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { nav, site } from "@/content/site";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
-import { back } from "@/lib/motion";
+import { fade } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const onHome = pathname === "/";
   const [compact, setCompact] = useState(false);
-  const [active, setActive] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -26,30 +24,6 @@ export function SiteHeader() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  // Active section tracking (homepage only)
-  useEffect(() => {
-    if (!onHome) return;
-    const main = document.querySelector<HTMLElement>("[data-page='home']");
-    if (!main) return;
-    // Observe every section (including ones not in the nav, like "How I think")
-    const sections = [...main.querySelectorAll<HTMLElement>("section[id]"), document.getElementById("contact")].filter(
-      (el): el is HTMLElement => !!el,
-    );
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => e.isIntersecting && setActive(e.target.id));
-      },
-      { rootMargin: "-45% 0px -50% 0px" },
-    );
-    sections.forEach((s) => io.observe(s));
-    const onTop = () => window.scrollY < 200 && setActive(null);
-    window.addEventListener("scroll", onTop, { passive: true });
-    return () => {
-      io.disconnect();
-      window.removeEventListener("scroll", onTop);
-    };
-  }, [onHome]);
 
   // Close the mobile menu when the route changes or the page is hidden
   useLayoutEffect(() => () => setOpen(false), [pathname]);
@@ -72,7 +46,7 @@ export function SiteHeader() {
     };
   }, [open]);
 
-  const shownActive = onHome ? active : null;
+  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   return (
     <header
@@ -92,7 +66,7 @@ export function SiteHeader() {
       >
         <Link
           href="/"
-          transitionTypes={onHome ? undefined : back}
+          transitionTypes={fade}
           className="group display text-xl tracking-[-0.02em] text-fg md:text-[1.375rem]"
           aria-label={`${site.name}, home`}
         >
@@ -100,21 +74,21 @@ export function SiteHeader() {
           <span className="inline-block text-accent transition-transform duration-200 group-hover:translate-x-0.5">.</span>
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-1 md:flex lg:gap-3">
+        <nav aria-label="Main" className="hidden items-center gap-1 lg:flex xl:gap-2">
           {nav.map((item) => {
-            const isActive = shownActive === item.id;
+            const active = isActive(item.href);
             return (
               <Link
-                key={item.id}
-                href={`/#${item.id}`}
-                transitionTypes={onHome ? undefined : back}
-                aria-current={isActive ? "location" : undefined}
+                key={item.href}
+                href={item.href}
+                transitionTypes={fade}
+                aria-current={active ? "page" : undefined}
                 className={cn(
                   "relative px-2.5 py-2 text-[1.0625rem] transition-colors duration-200",
-                  isActive ? "text-fg" : "text-muted hover:text-fg",
+                  active ? "text-fg" : "text-muted hover:text-fg",
                 )}
               >
-                {isActive && (
+                {active && (
                   <motion.span
                     layoutId="nav-active"
                     className="absolute inset-x-2.5 -bottom-0.5 h-[3px] rounded-full bg-accent"
@@ -132,7 +106,7 @@ export function SiteHeader() {
         <button
           ref={buttonRef}
           type="button"
-          className="grid size-11 place-items-center rounded-md border-2 border-border-strong text-fg transition-colors hover:bg-surface md:hidden"
+          className="grid size-11 place-items-center rounded-lg border-2 border-border-strong text-fg transition-colors hover:bg-surface lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -152,21 +126,22 @@ export function SiteHeader() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="h-[calc(100dvh-4rem)] border-t border-border bg-bg md:hidden"
+            className="h-[calc(100dvh-4rem)] border-t border-border bg-bg lg:hidden"
           >
             <nav aria-label="Mobile" className="container-page flex flex-col pt-4">
               {nav.map((item, i) => (
                 <motion.div
-                  key={item.id}
+                  key={item.href}
                   initial={{ opacity: 0, x: -8 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.03 * i, duration: 0.2 }}
                 >
                   <Link
-                    href={`/#${item.id}`}
-                    transitionTypes={onHome ? undefined : back}
+                    href={item.href}
+                    transitionTypes={fade}
+                    aria-current={isActive(item.href) ? "page" : undefined}
                     onClick={() => setOpen(false)}
-                    className="display flex items-baseline justify-between border-b border-border py-5 text-3xl"
+                    className="display flex items-baseline justify-between border-b border-border py-4 text-3xl aria-[current=page]:text-accent"
                   >
                     {item.label}
                     <span className="font-mono text-xs text-muted">0{i + 1}</span>

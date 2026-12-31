@@ -83,7 +83,7 @@ export type CaseSectionKey =
   | "learnings";
 
 /** Pastel surface used for a project's card and case-study header. */
-export type Tone = "sky" | "mist" | "butter" | "peach" | "mint";
+export type Tone = "lavender" | "powder" | "apricot" | "rose" | "sage";
 
 /** Illustrated concept screens (see components/concepts). */
 export type ConceptId = "lender" | "emi" | "ai-hub" | "competitor" | "fypi";

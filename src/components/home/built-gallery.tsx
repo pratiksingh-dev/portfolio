@@ -30,14 +30,14 @@ export function BuiltGallery({ items }: { items: BuiltItem[] }) {
               aria-pressed={active}
               onClick={() => setFilter(f)}
               className={cn(
-                "relative rounded-md border-2 border-border-strong px-4 py-2 text-[0.9375rem] font-semibold transition-colors duration-200",
+                "relative rounded-lg border-2 border-border-strong px-4 py-2 text-[0.9375rem] font-semibold transition-colors duration-200",
                 active ? "text-bg" : "text-fg hover:bg-surface-2",
               )}
             >
               {active && (
                 <motion.span
                   layoutId="built-filter"
-                  className="absolute -inset-[2px] rounded-md bg-fg"
+                  className="absolute -inset-[2px] rounded-lg bg-fg"
                   transition={{ type: "spring", stiffness: 480, damping: 40 }}
                 />
               )}

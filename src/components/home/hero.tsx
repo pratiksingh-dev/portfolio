@@ -41,10 +41,10 @@ export function Hero() {
 
           <Reveal delay={0.18}>
             <div className="mt-11 flex flex-wrap gap-3">
-              <ButtonLink href="#work" icon="down">
+              <ButtonLink href="/work">
                 View selected work
               </ButtonLink>
-              <ButtonLink href="#contact" variant="secondary" icon="none">
+              <ButtonLink href="/contact" variant="secondary" icon="none">
                 Get in touch
               </ButtonLink>
             </div>
@@ -54,7 +54,7 @@ export function Hero() {
         <div className="flex flex-col gap-4 lg:col-span-5 xl:col-span-4">
           <Reveal delay={0.1}>
             {site.photo ? (
-              <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border-2 border-border-strong bg-sky sm:aspect-[5/4] lg:aspect-[4/5]">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border-2 border-border-strong bg-lavender sm:aspect-[5/4] lg:aspect-[4/5]">
                 <Image
                   src={site.photo.src}
                   alt={site.photo.alt}
@@ -69,7 +69,7 @@ export function Hero() {
                 kind="photo"
                 label="Professional photo of Pratik"
                 hint="Add /public/images/pratik.jpg and set site.photo in src/content/site.ts"
-                className="aspect-[5/4] min-h-0 rounded-2xl border-2 bg-sky/50 lg:aspect-[4/3.6]"
+                className="aspect-[5/4] min-h-0 rounded-2xl border-2 bg-lavender/50 lg:aspect-[4/3.6]"
               />
             )}
           </Reveal>

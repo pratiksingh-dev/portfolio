@@ -32,12 +32,14 @@ export const site = {
   },
 } as const;
 
+/** Top-level pages, in nav order. */
 export const nav = [
-  { id: "work", label: "Work" },
-  { id: "journey", label: "Journey" },
-  { id: "experiments", label: "Experiments" },
-  { id: "about", label: "About" },
-  { id: "contact", label: "Contact" },
+  { href: "/work", label: "Work" },
+  { href: "/journey", label: "Journey" },
+  { href: "/experiments", label: "Experiments" },
+  { href: "/thinking", label: "Thinking" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
 ] as const;
 
 /** The four-step loop shown in the hero. */

@@ -29,7 +29,7 @@ export function Phone({ children, className }: { children: React.ReactNode; clas
   return (
     <div
       className={cn(
-        "w-[17.5rem] shrink-0 rounded-[2.6rem] border-[0.7rem] border-[#13202a] bg-surface text-fg shadow-lift sm:w-[18.75rem] dark:border-[#30424d]",
+        "w-[17.5rem] shrink-0 rounded-[2.6rem] border-[0.7rem] border-device bg-surface text-fg shadow-lift sm:w-[18.75rem]",
         className,
       )}
       aria-hidden
@@ -49,7 +49,7 @@ function Browser({ children, className }: { children: React.ReactNode; className
   return (
     <div
       className={cn(
-        "w-[26rem] max-w-full shrink-0 overflow-hidden rounded-xl border-[0.35rem] border-[#13202a] bg-surface text-fg shadow-lift dark:border-[#30424d]",
+        "w-[26rem] max-w-full shrink-0 overflow-hidden rounded-xl border-[0.35rem] border-device bg-surface text-fg shadow-lift",
         className,
       )}
       aria-hidden
@@ -137,7 +137,7 @@ function EmiConcept({ className }: { className?: string }) {
         <div className="mt-3 rounded-lg bg-fg py-2.5 text-center text-[0.875rem] font-semibold text-bg">Pay ₹3,250</div>
       </div>
 
-      <div className="mt-4 flex items-center gap-2 rounded-lg bg-butter/60 px-3 py-2.5 text-[0.75rem] font-medium text-on-pastel">
+      <div className="mt-4 flex items-center gap-2 rounded-lg bg-apricot/60 px-3 py-2.5 text-[0.75rem] font-medium text-on-pastel">
         <Sparkles className="size-4 shrink-0" />
         Tone and timing set by risk segment
       </div>
@@ -203,7 +203,7 @@ function CompetitorConcept({ className }: { className?: string }) {
       <div className="mt-4 grid grid-cols-2 gap-2">
         {["Brand A", "Brand B", "Brand C", "Brand D"].map((b, i) => (
           <div key={b} className="rounded-lg border border-border p-2">
-            <div className={cn("grid aspect-[4/3] place-items-center rounded", ["bg-sky", "bg-butter", "bg-mint", "bg-peach"][i])}>
+            <div className={cn("grid aspect-[4/3] place-items-center rounded", ["bg-lavender", "bg-apricot", "bg-sage", "bg-rose"][i])}>
               <ImageIcon className="size-4 text-on-pastel/60" />
             </div>
             <p className="mt-1.5 text-[0.75rem] font-semibold">{b}</p>

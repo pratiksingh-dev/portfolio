@@ -126,14 +126,14 @@ export function PrinciplesList({ principles }: { principles: Principle[] }) {
                 <button
                   type="button"
                   onClick={() => setActive((active - 1 + principles.length) % principles.length)}
-                  className="h-11 rounded-md border-2 border-border-strong px-4 text-sm font-semibold transition-colors hover:bg-surface-2"
+                  className="h-11 rounded-lg border-2 border-border-strong px-4 text-sm font-semibold transition-colors hover:bg-surface-2"
                 >
                   Previous
                 </button>
                 <button
                   type="button"
                   onClick={() => setActive((active + 1) % principles.length)}
-                  className="h-11 rounded-md bg-fg px-4 text-sm font-semibold text-bg transition-colors hover:bg-accent hover:text-accent-fg"
+                  className="h-11 rounded-lg bg-fg px-4 text-sm font-semibold text-bg transition-colors hover:bg-accent hover:text-accent-fg"
                 >
                   Next idea
                 </button>

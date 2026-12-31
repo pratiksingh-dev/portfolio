@@ -31,7 +31,7 @@ export function CaseStudy({ project: p, prev, next }: { project: Project; prev?:
       {/* Header */}
       <header className="container-page pt-8 md:pt-10">
         <Link
-          href="/#work"
+          href="/work"
           transitionTypes={back}
           className="group inline-flex items-center gap-2 text-[0.9375rem] font-medium text-muted transition-colors hover:text-fg"
         >
@@ -137,7 +137,7 @@ export function CaseStudy({ project: p, prev, next }: { project: Project; prev?:
               <span className="mt-1 block text-sm text-muted">{prev.organisation}</span>
             </Link>
           ) : (
-            <Link href="/#work" transitionTypes={back} className="group bg-surface p-6 transition-colors hover:bg-surface-2 md:p-8">
+            <Link href="/work" transitionTypes={back} className="group bg-surface p-6 transition-colors hover:bg-surface-2 md:p-8">
               <span className="inline-flex items-center gap-2 text-[0.9375rem] font-semibold text-muted">
                 <ArrowLeft className="size-3.5 transition-transform duration-200 group-hover:-translate-x-1" aria-hidden /> Back
               </span>
@@ -153,7 +153,7 @@ export function CaseStudy({ project: p, prev, next }: { project: Project; prev?:
               <span className="mt-1 block text-sm text-muted">{next.organisation}</span>
             </Link>
           ) : (
-            <Link href="/#journey" transitionTypes={back} className="group bg-surface p-6 text-right transition-colors hover:bg-surface-2 md:p-8">
+            <Link href="/journey" transitionTypes={back} className="group bg-surface p-6 text-right transition-colors hover:bg-surface-2 md:p-8">
               <span className="inline-flex items-center gap-2 text-[0.9375rem] font-semibold text-muted">
                 Continue <ArrowRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-1" aria-hidden />
               </span>

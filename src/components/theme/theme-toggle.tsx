@@ -27,7 +27,7 @@ export function ThemeToggle({ className }: { className?: string }) {
       role="radiogroup"
       aria-label="Colour theme"
       className={cn(
-        "relative inline-flex items-center gap-0.5 rounded-md border-2 border-border-strong bg-surface p-0.5",
+        "relative inline-flex items-center gap-0.5 rounded-lg border-2 border-border-strong bg-surface p-0.5",
         className,
       )}
     >

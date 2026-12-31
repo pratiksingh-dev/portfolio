@@ -7,70 +7,72 @@
    Design tokens
    ------------------------------------------------------------------ */
 :root {
-  /* Cool paper, navy ink, deep teal-blue accent */
-  --bg: #f5f8f9;
-  --fg: #13202a;
-  --muted: #4f5f6b;
+  /* Warm paper, indigo ink, electric indigo-blue accent */
+  --bg: #f7f6f2;
+  --fg: #171a2b;
+  --muted: #5b5f70;
   --surface: #ffffff;
-  --surface-2: #e9f1f4;
-  --border: #d6e0e5;
-  --border-strong: #13202a;
-  --accent: #0b5f86;
+  --surface-2: #efede7;
+  --border: #e3e0d8;
+  --border-strong: #171a2b;
+  --accent: #3346d3;
   --accent-fg: #ffffff;
-  --accent-soft: #e1eff5;
-  --chart-muted: #c3d2d9;
-  --pencil: #d62f1f;
+  --accent-soft: #e6e9fb;
+  --chart-muted: #cfcbc1;
+  --pencil: #d6452f;
+  --device: #171a2b;
 
   /* Pastel project surfaces (text on them stays ink) */
-  --sky: #a6dbee;
-  --mist: #dfe9ed;
-  --butter: #ffe08a;
-  --peach: #f9c6b4;
-  --mint: #bfe6d2;
-  --on-pastel: #13202a;
-  --on-pastel-muted: #2c3c47;
+  --lavender: #dcd7f7;
+  --sage: #d3e6d1;
+  --apricot: #fbddbe;
+  --powder: #d3e3f6;
+  --rose: #f3d3d6;
+  --on-pastel: #171a2b;
+  --on-pastel-muted: #3b3f52;
 
-  --ok-bg: #d7eee3;
-  --ok-fg: #1a6f61;
-  --warn-bg: #ffe9a8;
-  --warn-fg: #6b4800;
+  --ok-bg: #d8efdc;
+  --ok-fg: #1f6b3a;
+  --warn-bg: #fdebc4;
+  --warn-fg: #7a4a00;
 
-  --shadow-sm: 0 1px 2px rgb(19 32 42 / 0.06);
-  --shadow-md: 0 18px 40px -18px rgb(19 32 42 / 0.28);
-  --ring: rgb(11 95 134 / 0.45);
+  --shadow-sm: 0 1px 2px rgb(23 26 43 / 0.06);
+  --shadow-md: 0 18px 40px -18px rgb(23 26 43 / 0.3);
+  --ring: rgb(51 70 211 / 0.45);
   color-scheme: light;
 }
 
 .dark {
-  --bg: #0e171e;
-  --fg: #eaf1f4;
-  --muted: #9fb1bb;
-  --surface: #16222b;
-  --surface-2: #1c2b35;
-  --border: #283843;
-  --border-strong: #eaf1f4;
-  --accent: #5cb7e0;
-  --accent-fg: #0e171e;
-  --accent-soft: #15303d;
-  --chart-muted: #364955;
-  --pencil: #ff6a57;
+  --bg: #12131a;
+  --fg: #eeedf3;
+  --muted: #a3a5b5;
+  --surface: #1b1c26;
+  --surface-2: #22232f;
+  --border: #2e3040;
+  --border-strong: #eeedf3;
+  --accent: #8c9bff;
+  --accent-fg: #12131a;
+  --accent-soft: #232849;
+  --chart-muted: #3a3c4e;
+  --pencil: #ff7a63;
+  --device: #3a3c4e;
 
-  --sky: #173b4b;
-  --mist: #1a2832;
-  --butter: #3a3116;
-  --peach: #3c2620;
-  --mint: #16352a;
-  --on-pastel: #eaf1f4;
-  --on-pastel-muted: #b6c6cf;
+  --lavender: #2a2745;
+  --sage: #1f3226;
+  --apricot: #3a2c1e;
+  --powder: #1f2b3d;
+  --rose: #3a2328;
+  --on-pastel: #eeedf3;
+  --on-pastel-muted: #bfc0cf;
 
-  --ok-bg: #173a30;
-  --ok-fg: #7fd6bb;
-  --warn-bg: #3d3214;
-  --warn-fg: #ffd36b;
+  --ok-bg: #1c3a26;
+  --ok-fg: #86d9a1;
+  --warn-bg: #3d3116;
+  --warn-fg: #ffd27a;
 
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
   --shadow-md: 0 18px 40px -18px rgb(0 0 0 / 0.7);
-  --ring: rgb(92 183 224 / 0.55);
+  --ring: rgb(140 155 255 / 0.55);
   color-scheme: dark;
 }
 
@@ -87,11 +89,12 @@
   --color-accent-soft: var(--accent-soft);
   --color-chart-muted: var(--chart-muted);
   --color-pencil: var(--pencil);
-  --color-sky: var(--sky);
-  --color-mist: var(--mist);
-  --color-butter: var(--butter);
-  --color-peach: var(--peach);
-  --color-mint: var(--mint);
+  --color-lavender: var(--lavender);
+  --color-sage: var(--sage);
+  --color-apricot: var(--apricot);
+  --color-powder: var(--powder);
+  --color-rose: var(--rose);
+  --color-device: var(--device);
   --color-on-pastel: var(--on-pastel);
   --color-on-pastel-muted: var(--on-pastel-muted);
   --color-ok-bg: var(--ok-bg);
@@ -143,9 +146,9 @@ body {
 @utility display {
   font-family: var(--font-display);
   font-weight: 750;
-  font-stretch: 112%;
-  letter-spacing: -0.035em;
-  line-height: 0.98;
+  font-stretch: 104%;
+  letter-spacing: -0.03em;
+  line-height: 1;
 }
 
 /* Dotted canvas behind mockups */
@@ -229,6 +232,21 @@ body {
   animation:
     200ms ease-out 120ms both vt-fade,
     360ms cubic-bezier(0.22, 1, 0.36, 1) both vt-slide;
+}
+
+::view-transition-old(.nav-fade) {
+  animation: 120ms ease-in both vt-fade reverse;
+}
+::view-transition-new(.nav-fade) {
+  animation: 220ms ease-out 80ms both vt-fade, 320ms cubic-bezier(0.22, 1, 0.36, 1) both vt-rise;
+}
+@keyframes vt-rise {
+  from {
+    translate: 0 12px;
+  }
+  to {
+    translate: 0 0;
+  }
 }
 
 /* Project title morphs from the list row into the case-study heading */

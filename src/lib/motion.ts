@@ -11,3 +11,5 @@ export const duration = {
 /** Link types for directional page transitions (see globals.css). */
 export const forward = ["nav-forward"];
 export const back = ["nav-back"];
+/** Crossfade between top-level pages. */
+export const fade = ["nav-fade"];

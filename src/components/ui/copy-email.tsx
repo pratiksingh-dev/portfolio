@@ -25,7 +25,7 @@ export function CopyEmail({ email, className }: { email: string; className?: str
       type="button"
       onClick={copy}
       className={cn(
-        "group inline-flex h-14 items-center gap-2 rounded-md border-2 border-border-strong bg-surface px-6 text-[1.0625rem] font-semibold transition-colors duration-200 hover:bg-surface-2",
+        "group inline-flex h-14 items-center gap-2 rounded-lg border-2 border-border-strong bg-surface px-6 text-[1.0625rem] font-semibold transition-colors duration-200 hover:bg-surface-2",
         className,
       )}
       aria-live="polite"

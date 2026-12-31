@@ -20,7 +20,7 @@ export function AboutSection() {
             kind="photo"
             label="A casual photo of Pratik"
             hint="Set site.aboutPhoto in src/content/site.ts"
-            className="aspect-[4/5] rounded-2xl bg-mint/50"
+            className="aspect-[4/5] rounded-2xl bg-sage/50"
           />
         )}
         <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
